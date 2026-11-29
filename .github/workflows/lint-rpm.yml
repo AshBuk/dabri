@@ -31,5 +31,4 @@ jobs:
 
       - name: Lint spec file
         run: |
-          cp packaging/fedora/dabri.spec.in /tmp/dabri.spec
-          rpmlint -r packaging/fedora/.rpmlintrc /tmp/dabri.spec
+          rpmlint -r packaging/fedora/.rpmlintrc packaging/fedora/dabri.spec
