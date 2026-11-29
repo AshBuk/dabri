@@ -10,7 +10,7 @@
 %global forgeurl        https://github.com/AshBuk/dabri
 Version:                2.6.0
 %global go_version      1.26
-%global whisper_version 1.9.5
+%global whisper_version 1.9.6
 
 %gometa -L -f
 
