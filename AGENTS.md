@@ -128,6 +128,6 @@ Config location: `~/.config/dabri/config.yaml`
 
 ## Dependencies
 - Go 1.26.11
-- whisper.cpp v1.9.5
+- whisper.cpp v1.9.6
 - cobra, systray, websockets, yaml, evdev, dbus
 - CGO enabled for whisper bindings

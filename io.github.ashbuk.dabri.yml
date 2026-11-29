@@ -107,8 +107,8 @@ modules:
       - ar rcs /app/lib/libggml-cpu.a
     sources:
       - type: archive
-        url: https://github.com/ggml-org/whisper.cpp/archive/refs/tags/v1.9.5.tar.gz
-        sha256: ff1a9053feb509ff9d7729703355541ae9690073a6b1c40eb692c962e0dc1720
+        url: https://github.com/ggml-org/whisper.cpp/archive/refs/tags/v1.9.6.tar.gz
+        sha256: 7ab15dc88022d2425ad94dcffd8abbf1b6d7018089b4e48d6b40780738e0b445
 
   # Bundle the default Whisper model so first run works offline
   - name: whisper-model-small

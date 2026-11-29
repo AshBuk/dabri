@@ -26,8 +26,8 @@ BUILD_DIR := build
 LIB_DIR := lib
 DIST_DIR := dist
 # Optional: set to a tag or commit hash to pin whisper.cpp version for reproducible builds
-# Example (CI recommended): make WHISPER_CPP_REF=v1.9.5
-WHISPER_CPP_REF ?= v1.9.5
+# Example (CI recommended): make WHISPER_CPP_REF=v1.9.6
+WHISPER_CPP_REF ?= v1.9.6
 # Optional: build every ggml CPU variant as a runtime module for distributable builds,
 # so the binary runs on any x86-64 CPU and picks the best variant at startup
 GGML_CPU_ALL_VARIANTS ?=

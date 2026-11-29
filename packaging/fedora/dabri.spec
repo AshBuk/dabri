@@ -1,16 +1,12 @@
 # Copyright (c) 2025 Asher Buk
 # SPDX-License-Identifier: MIT
 # https://github.com/AshBuk/dabri
-#
-# Named dabri.spec.in, not dabri.spec: Go >= 1.26.11 refuses to build a tree
-# that holds a *.spec file while the whisper.cpp Go bindings link with -fopenmp
-# (ggml-org/whisper.cpp#4169). Copy it to dabri.spec for rpmlint and rpmbuild.
 
 %global goipath         github.com/AshBuk/dabri/v2
 %global forgeurl        https://github.com/AshBuk/dabri
 Version:                2.6.0
 %global go_version      1.26
-%global whisper_version 1.9.5
+%global whisper_version 1.9.6
 
 %gometa -L -f
 
