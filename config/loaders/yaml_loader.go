@@ -4,9 +4,11 @@
 package loaders
 
 import (
+	"bytes"
 	_ "embed"
 	"errors"
 	"fmt"
+	"io"
 	"io/fs"
 	"os"
 	"path/filepath"
@@ -113,4 +115,45 @@ func SaveConfig(filename string, config *models.Config) error {
 	}
 	// Write with restrictive permissions (read/write for owner only)
 	return os.WriteFile(safe, data, 0o600)
+}
+
+const dictionaryHeader = `# One word per line: the correct spelling, then what the model writes instead.
+# Wi-Fi: why fi, wife I
+`
+
+// LoadDictionary reads a dictionary file. A missing file means no words yet
+func LoadDictionary(path string) (models.Dictionary, error) {
+	// #nosec G304 -- Sibling of the config file, whose path LoadConfig has validated.
+	data, err := os.ReadFile(path)
+	if err != nil && !errors.Is(err, fs.ErrNotExist) {
+		return nil, err
+	}
+	dictionary := models.Dictionary{}
+	// The file is rewritten on every change, so refuse anything that would not survive it
+	decoder := yaml.NewDecoder(bytes.NewReader(data))
+	decoder.SetStrict(true) // No duplicate words
+	err = decoder.Decode(&dictionary)
+	if err == nil && !errors.Is(decoder.Decode(new(any)), io.EOF) {
+		err = errors.New("expected a single YAML document")
+	}
+	if err != nil && !errors.Is(err, io.EOF) {
+		return nil, fmt.Errorf("%s: %w", path, err)
+	}
+	if dictionary == nil { // "---" or "null"
+		dictionary = models.Dictionary{}
+	}
+	return dictionary, nil
+}
+
+// SaveDictionary writes a dictionary file that explains its own format
+func SaveDictionary(path string, dictionary models.Dictionary) error {
+	data := []byte(dictionaryHeader)
+	if len(dictionary) > 0 { // An empty map would print "{}", which breaks lines added below it
+		words, err := yaml.Marshal(dictionary)
+		if err != nil {
+			return err
+		}
+		data = append(data, words...)
+	}
+	return os.WriteFile(path, data, 0o600)
 }

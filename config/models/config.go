@@ -3,6 +3,11 @@
 
 package models
 
+import (
+	"fmt"
+	"strings"
+)
+
 // OutputMode constants define the supported methods for delivering the transcribed text.
 // Using constants avoids magic strings and ensures consistency across the application.
 const (
@@ -75,4 +80,45 @@ type Config struct {
 		ConfigHash      string   `yaml:"config_hash"`        // The SHA-256 hash of the config file for integrity checking
 		MaxTempFileSize int64    `yaml:"max_temp_file_size"` // Maximum allowed size for temporary audio files in bytes
 	} `yaml:"security"`
+}
+
+// Dictionary maps a correct spelling to what the model writes instead.
+// Kept in its own file, so a long list does not bury the settings.
+// In YAML each word takes one line: "Dabri: dabry, debry"
+type Dictionary map[string][]string
+
+// MarshalYAML joins the misspellings with commas
+func (d Dictionary) MarshalYAML() (any, error) {
+	lines := make(map[string]string, len(d))
+	for word, misspellings := range d {
+		lines[word] = strings.Join(misspellings, ", ")
+	}
+	return lines, nil
+}
+
+// UnmarshalYAML splits the comma-separated misspellings
+func (d *Dictionary) UnmarshalYAML(unmarshal func(any) error) error {
+	var lines map[string]string
+	if err := unmarshal(&lines); err != nil {
+		return err
+	}
+	*d = make(Dictionary, len(lines))
+	for word, line := range lines {
+		if strings.TrimSpace(word) == "" {
+			return fmt.Errorf("no correct word for %q", line)
+		}
+		(*d)[word] = SplitMisspellings(line)
+	}
+	return nil
+}
+
+// SplitMisspellings parses a comma-separated list, skipping blanks
+func SplitMisspellings(line string) []string {
+	var list []string
+	for m := range strings.SplitSeq(line, ",") {
+		if m = strings.TrimSpace(m); m != "" {
+			list = append(list, m)
+		}
+	}
+	return list
 }
