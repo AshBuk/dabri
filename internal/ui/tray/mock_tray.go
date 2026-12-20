@@ -69,6 +69,8 @@ func (tm *MockTrayManager) SetCoreActions(onToggle func() error, onShowConfig fu
 
 func (tm *MockTrayManager) SetShowWindowAction(_ func()) {}
 
+func (tm *MockTrayManager) SetShowDictionaryAction(_ func() error) {}
+
 func (tm *MockTrayManager) SetAudioActions(onSelectRecorder func(method string) error) {
 	tm.onSelectRecorder = onSelectRecorder
 }

@@ -57,6 +57,8 @@ type UIServiceInterface interface {
 
 	// ShowConfigFile opens the config file in the system editor
 	ShowConfigFile() error
+	// OpenFile opens a file in the system editor, or its directory if that fails
+	OpenFile(path string) error
 	// ShowAboutPage opens the about page in the browser
 	ShowAboutPage() error
 

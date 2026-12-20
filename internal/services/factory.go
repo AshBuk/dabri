@@ -214,6 +214,7 @@ func isFirstRun() bool {
 func wireUI(c *ServiceContainer, tm tray.Manager, win window.Manager) {
 	tm.SetCoreActions(c.ToggleRecording, c.UI.ShowConfigFile, c.UI.ShowAboutPage, c.ResetToDefaults)
 	tm.SetShowWindowAction(win.Show)
+	tm.SetShowDictionaryAction(c.showDictionary)
 	tm.SetAudioActions(c.setRecordingMethod)
 	tm.SetModelAction(c.selectModel)
 	tm.SetSettingsActions(c.setLanguage, c.toggleNotifications, c.setOutputMode)
@@ -231,6 +232,7 @@ func wireUI(c *ServiceContainer, tm tray.Manager, win window.Manager) {
 		OnSelectLanguage:   c.setLanguage,
 		OnSelectOutput:     c.setOutputMode,
 		OnSelectHotkeyMode: c.setHotkeyMode,
+		OnAddToDictionary:  c.addToDictionary,
 		OnQuit:             quit,
 	})
 }

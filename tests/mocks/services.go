@@ -68,6 +68,7 @@ func (m *MockUIService) SetRecordingState(isRecording bool)     {}
 func (m *MockUIService) ShowNotification(title, message string) { m.Log.add("UI.Notify:" + title) }
 func (m *MockUIService) SetError(message string)                {}
 func (m *MockUIService) SetSuccess(message string)              {}
+func (m *MockUIService) OpenFile(path string) error             { m.Log.add("UI.OpenFile:" + path); return nil }
 func (m *MockUIService) ShowConfigFile() error                  { m.Log.add("UI.ShowConfig"); return nil }
 func (m *MockUIService) ShowAboutPage() error                   { return nil }
 func (m *MockUIService) UpdateSettings(cfg *config.Config)      { m.Log.add("UI.UpdateSettings") }
