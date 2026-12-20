@@ -36,7 +36,7 @@ func newIPCCommand(use, short, ipcCommand string) *cobra.Command {
 		Short: short,
 		Args:  cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {
-			return runIPCCommand(cmd, ipcCommand)
+			return runIPCCommand(cmd, ipcCommand, nil)
 		},
 		SilenceUsage: true,
 	}
@@ -52,7 +52,7 @@ func addCLIFlags(cmd *cobra.Command) {
 
 // runIPCCommand executes a single IPC request to the daemon and formats the response.
 // Execution flow: read flags → send IPC → format output (text or JSON)
-func runIPCCommand(cmd *cobra.Command, ipcCommand string) error {
+func runIPCCommand(cmd *cobra.Command, ipcCommand string, params map[string]string) error {
 	socketPath, _ := cmd.Flags().GetString("socket")
 	jsonOutput, _ := cmd.Flags().GetBool("json")
 	timeoutSec, _ := cmd.Flags().GetInt("timeout")
@@ -64,7 +64,7 @@ func runIPCCommand(cmd *cobra.Command, ipcCommand string) error {
 	name := cmd.Name()
 	timeout := deriveTimeout(name, timeoutSec)
 
-	req := ipc.Request{Command: ipcCommand}
+	req := ipc.Request{Command: ipcCommand, Params: params}
 	resp, err := ipc.SendRequest(socketPath, req, timeout)
 	if err != nil {
 		return err
@@ -122,6 +122,8 @@ func printResponse(command string, resp ipc.Response) {
 		printField(data, "model", "Model switched to: %s\n")
 	case "delete":
 		printField(data, "model", "Model deleted: %s\n")
+	case "list":
+		printDictionary(getMap(data, "dictionary"))
 	default:
 		if resp.Message != "" {
 			fmt.Println(resp.Message)
