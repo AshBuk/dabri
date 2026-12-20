@@ -30,6 +30,11 @@ dabri model set parakeet-ultra-q4_k       # ~416 MB, Parakeet Ultra, 25 European
 dabri model set parakeet-tdt-0.6b-v3-q4_k # ~416 MB, NVIDIA Parakeet, 25 European languages, ignores the language setting
 dabri model set parakeet-tdt-0.6b-v3-q8_0 # ~669 MB, same model, larger file with the same accuracy
 dabri model delete <model-id>  # Delete a downloaded model (cannot delete active)
+
+# Dictionary (requires daemon)
+dabri dictionary add Wi-Fi "why fi"  # Write Wi-Fi when the model hears "why fi"
+dabri dictionary list
+dabri dictionary remove Wi-Fi
 ```
 
 **Notes:**
@@ -111,6 +116,26 @@ audio:
   device: alsa_output.pci-0000_00_1f.3.analog-stereo.monitor
 ```
 The `default` device skips monitor sources, so the name must be set explicitly. Recording length is capped by `audio.max_recording_time` (300 seconds by default). Dabri stays a push-to-talk tool: there is no speaker separation or summarizing.
+
+---
+
+## Dictionary
+
+If the model keeps getting a word wrong, add a pair: first the correct word, then what the model wrote by mistake.
+```bash
+dabri dictionary add Wi-Fi "why fi"
+```
+Now "the why fi is slow" comes out as "the Wi-Fi is slow". One word can have several mistakes: list them one after another, with quotes around a phrase.
+
+The word applies from the next dictation, without a restart. Adding it again keeps the misspellings it already has.
+
+The words are stored in `dictionary.yaml` next to the config file, one line per word with its misspellings separated by commas.
+```yaml
+PipeWire:
+Wi-Fi: why fi, wife I
+Kubernetes: кубернетес, кубернетис
+```
+A correct word on its own already fixes letter case, spaces and hyphens: `pipe wire` becomes `PipeWire`, `wifi` becomes `Wi-Fi`. Only whole words are replaced, so list inflected forms separately. Avoid everyday words as misspellings: they are replaced everywhere. The dictionary works with every model and applies to typed text, the CLI and the WebSocket API. Resetting the settings keeps it.
 
 ---
 
