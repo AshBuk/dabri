@@ -4,7 +4,7 @@
 
 %global goipath         github.com/AshBuk/dabri/v2
 %global forgeurl        https://github.com/AshBuk/dabri
-Version:                2.6.0
+Version:                2.7.0
 %global go_version      1.26
 %global whisper_version 1.9.6
 
@@ -187,6 +187,9 @@ export LD_LIBRARY_PATH=%{buildroot}%{_libdir}/%{name}
 %{_datadir}/icons/hicolor/scalable/apps/io.github.ashbuk.dabri.svg
 
 %changelog
+* Sun Dec 20 2026 Asher Buk <AshBuk@users.noreply.github.com> - 2.7.0-1
+- Personal dictionary for words the model gets wrong
+
 * Fri Nov 20 2026 Asher Buk <AshBuk@users.noreply.github.com> - 2.6.0-1
 - Parakeet Ultra without AVX2, a smaller Ultra model and one speech engine
 
