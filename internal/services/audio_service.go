@@ -473,6 +473,10 @@ func (as *AudioService) handleEmptyTranscript() {
 		as.ui.SetError(constants.MsgNoSpeechDetected)
 		as.ui.ShowNotification(constants.NotifyNoSpeech, constants.MsgTranscriptionEmpty)
 	}
+	// Release clipboard protection
+	if as.io != nil {
+		as.io.CompleteTranscription("")
+	}
 }
 
 // handleRecordingError handles recording errors

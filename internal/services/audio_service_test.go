@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"sync"
 	"testing"
+	"time"
 
 	"github.com/AshBuk/dabri/v2/audio/interfaces"
 	"github.com/AshBuk/dabri/v2/config"
@@ -55,6 +56,19 @@ func TestAudioService_StopDiscardsTooShortRecording(t *testing.T) {
 	}
 	if as.isRecording || rec.cleanups != 1 || as.audioRecorderNeedsReinit {
 		t.Errorf("isRecording=%t cleanups=%d needsReinit=%t, want false 1 false", as.isRecording, rec.cleanups, as.audioRecorderNeedsReinit)
+	}
+}
+
+func TestAudioService_EmptyTranscriptReleasesWaiter(t *testing.T) {
+	cfg := testutils.StaticConfig(&config.Config{})
+	ios := NewIOService(testutils.NewMockLogger(), cfg, nil, nil)
+	as := NewAudioService(testutils.NewMockLogger(), cfg, &fakeRecorder{}, nil, nil, nil)
+	as.SetDependencies(nil, ios)
+
+	ios.BeginTranscription()
+	as.handleTranscriptionResult("[BLANK_AUDIO]", nil)
+	if _, err := ios.WaitForTranscription(10 * time.Millisecond); err != nil {
+		t.Errorf("WaitForTranscription() = %v, want nil", err)
 	}
 }
 
