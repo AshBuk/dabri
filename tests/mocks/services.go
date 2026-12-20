@@ -8,6 +8,7 @@ import (
 	"time"
 
 	"github.com/AshBuk/dabri/v2/config"
+	"github.com/AshBuk/dabri/v2/config/models"
 	"github.com/AshBuk/dabri/v2/hotkeys/adapters"
 )
 
@@ -153,6 +154,16 @@ func (m *MockConfigService) UpdateHotkeyMode(mode string) error {
 }
 func (m *MockConfigService) UpdateHotkey(action, combo string) error {
 	m.Log.add("Config.Hotkey:" + action + "=" + combo)
+	return nil
+}
+func (m *MockConfigService) Dictionary() (models.Dictionary, error) { return nil, nil }
+func (m *MockConfigService) DictionaryFile() (string, error)        { return "dictionary.yaml", nil }
+func (m *MockConfigService) AddToDictionary(word, misspellings string) error {
+	m.Log.add("Config.AddToDictionary:" + word + "=" + misspellings)
+	return nil
+}
+func (m *MockConfigService) RemoveFromDictionary(word string) error {
+	m.Log.add("Config.RemoveFromDictionary:" + word)
 	return nil
 }
 

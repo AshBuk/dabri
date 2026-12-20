@@ -67,3 +67,11 @@ func TestAudioService_ClearSessionConcurrentWithReads(t *testing.T) {
 	}
 	wg.Wait()
 }
+
+func TestAudioService_ResultKeepsBracketedTerm(t *testing.T) {
+	as := NewAudioService(testutils.NewMockLogger(), testutils.StaticConfig(&config.Config{}), &fakeRecorder{}, nil, nil, nil)
+	as.handleTranscriptionResult("[INFO]", nil)
+	if got := as.GetLastTranscript(); got != "[INFO]" {
+		t.Errorf("transcript = %q, want the dictionary term kept", got)
+	}
+}
