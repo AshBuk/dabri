@@ -6,6 +6,7 @@ package services
 import (
 	"os"
 	"path/filepath"
+	"slices"
 	"sync"
 	"testing"
 
@@ -175,6 +176,53 @@ func TestConfigService_UpdateKeepsPublishedSnapshot(t *testing.T) {
 	}
 	if service.GetConfig().General.Language != "de" {
 		t.Error("update was not published")
+	}
+}
+
+func TestConfigService_Dictionary(t *testing.T) {
+	dir := t.TempDir()
+	service := NewConfigService(testutils.NewMockLogger(), createTestConfig(), filepath.Join(dir, "config.yaml"))
+	path, err := service.DictionaryFile()
+	if err != nil || path != filepath.Join(dir, "dictionary.yaml") {
+		t.Fatalf("DictionaryFile() = %s, %v", path, err)
+	}
+	// Words typed into the file by hand are used at once and survive the next change
+	file, err := os.OpenFile(path, os.O_APPEND|os.O_WRONLY, 0)
+	if err != nil {
+		t.Fatal(err)
+	}
+	_, _ = file.WriteString("kubectl: cube ctl\nPipeWire:\n")
+	_ = file.Close()
+	for _, misspellings := range []string{"cubectl,", "cubectl , qbectl", ""} {
+		if err := service.AddToDictionary(" kubectl ", misspellings); err != nil {
+			t.Fatal(err)
+		}
+	}
+	got, err := service.Dictionary()
+	if want := []string{"cube ctl", "cubectl", "qbectl"}; err != nil || len(got) != 2 || !slices.Equal(got["kubectl"], want) {
+		t.Errorf("dictionary = %v, err %v", got, err)
+	}
+
+	if err := service.RemoveFromDictionary("kubectl"); err != nil {
+		t.Fatal(err)
+	}
+	if got, err := service.Dictionary(); err != nil || len(got) != 1 {
+		t.Errorf("after remove: %v, err %v", got, err)
+	}
+	if service.RemoveFromDictionary("kubectl") == nil || service.AddToDictionary(" ", "x") == nil || service.AddToDictionary("a, b", "") == nil {
+		t.Error("an unknown, empty or comma-separated word must fail")
+	}
+
+	// A typo must be reported, not overwritten by the next added word
+	broken := []byte("Dabri: [dabry")
+	if err := os.WriteFile(path, broken, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if err := service.AddToDictionary("PipeWire", ""); err == nil {
+		t.Error("adding to a broken file must fail")
+	}
+	if data, _ := os.ReadFile(path); !slices.Equal(data, broken) {
+		t.Errorf("broken file was changed: %q", data)
 	}
 }
 

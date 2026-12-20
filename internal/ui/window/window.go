@@ -56,6 +56,7 @@ type Actions struct {
 	OnSelectLanguage   func(language string) error
 	OnSelectOutput     func(mode string) error
 	OnSelectHotkeyMode func(mode string) error
+	OnAddToDictionary  func(word, misspellings string) error // misspellings are comma-separated
 	OnQuit             func()
 }
 

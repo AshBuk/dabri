@@ -145,19 +145,27 @@ func (us *UIService) ShowConfigFile() error {
 			return fmt.Errorf("failed to create config file: %w", err)
 		}
 	}
-	// Open with system handler using sanitized environment (AppImage-safe)
-	if err := us.openWithSystem(path); err != nil {
-		us.logger.Info("Config file open failed, trying directory: %v", err)
-		// As a fallback, try to open the containing directory
-		dir := filepath.Dir(path)
-		if err := us.openWithSystem(dir); err != nil {
-			us.logger.Error("Failed to open config directory as fallback: %v", err)
-			return fmt.Errorf("failed to open config file or directory: %w", err)
-		}
+	if err := us.OpenFile(path); err != nil {
+		return err
 	}
 	if us.notify != nil {
 		if err := us.sendNotification("Configuration", "Config file opened", "preferences-desktop"); err != nil {
 			us.logger.Error("Failed to show config notification: %v", err)
+		}
+	}
+	return nil
+}
+
+// OpenFile opens a file with the system default editor
+func (us *UIService) OpenFile(path string) error {
+	// Open with system handler using sanitized environment (AppImage-safe)
+	if err := us.openWithSystem(path); err != nil {
+		us.logger.Info("File open failed, trying directory: %v", err)
+		// As a fallback, try to open the containing directory
+		dir := filepath.Dir(path)
+		if err := us.openWithSystem(dir); err != nil {
+			us.logger.Error("Failed to open directory as fallback: %v", err)
+			return fmt.Errorf("failed to open %s or its directory: %w", path, err)
 		}
 	}
 	return nil

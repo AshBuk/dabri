@@ -20,6 +20,8 @@ type Manager interface {
 	SetCoreActions(onToggle func() error, onShowConfig func() error, onShowAbout func() error, onResetToDefaults func() error)
 	// SetShowWindowAction sets the callback invoked when "Open Window" is clicked
 	SetShowWindowAction(onShowWindow func())
+	// SetShowDictionaryAction sets the "Show Dictionary File" menu item callback
+	SetShowDictionaryAction(onShowDictionary func() error)
 	// SetAudioActions sets callbacks for audio-related actions
 	SetAudioActions(onSelectRecorder func(method string) error)
 	// SetModelAction sets callback for model selection.

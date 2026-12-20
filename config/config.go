@@ -41,6 +41,8 @@ const (
 	AppName = "dabri"
 	// ConfigFileName is the default configuration file name.
 	ConfigFileName = "config.yaml"
+	// DictionaryFileName is the dictionary file name, next to the config file.
+	DictionaryFileName = "dictionary.yaml"
 )
 
 // ConfigDir returns the XDG config directory for the application.
@@ -86,6 +88,16 @@ func LoadConfig(filename string, loggers ...logger.Logger) (*Config, error) {
 // SaveConfig writes the configuration to the specified file.
 func SaveConfig(filename string, config *Config) error {
 	return loaders.SaveConfig(filename, config)
+}
+
+// LoadDictionary loads the dictionary from the specified file.
+func LoadDictionary(path string) (models.Dictionary, error) {
+	return loaders.LoadDictionary(path)
+}
+
+// SaveDictionary writes the dictionary to the specified file.
+func SaveDictionary(path string, dictionary models.Dictionary) error {
+	return loaders.SaveDictionary(path, dictionary)
 }
 
 // SetDefaultConfig applies the default values to a configuration object.

@@ -83,6 +83,7 @@ The application follows a **dual-mode daemon architecture** with clear separatio
   - `daemon.go`: Daemon mode initialization and flag parsing (`--config`, `--debug`)
   - `commands.go`: IPC-based CLI subcommands (start/stop/toggle/status/transcript) via factory pattern
   - `model.go`: Model management command tree (model list/set/delete)
+  - `dictionary.go`: Dictionary command tree (dictionary add/list/remove)
 - **Responsibilities**:
   - Dual-mode routing via cobra: root command → daemon, subcommands → IPC client
   - Built-in `--help`, `--version` via cobra (no custom usage/version code)
@@ -97,7 +98,7 @@ The application follows a **dual-mode daemon architecture** with clear separatio
 ### **Service Layer** (`internal/services/`)
 - **`interfaces.go`**: Service contracts and ServiceContainer definition
 - **`factory.go`**: `NewContainer` builds the components (recorder, stt engine, output, hotkeys, tray, window, notify, websocket), assembles the services and wires tray and window callbacks
-- **`actions.go`**: User actions shared by hotkeys, tray, window and IPC (recording toggle, reset to defaults, model switch with rollback, language/output/recorder selection, hotkey rebinding)
+- **`actions.go`**: User actions shared by hotkeys, tray, window and IPC (recording toggle, reset to defaults, model switch with rollback, language/output/recorder selection, hotkey rebinding, adding dictionary words from the window, opening the dictionary file)
 - **`audio_service.go`**: Audio recording, speech transcription
 - **`ui_service.go`**: System tray, main window, notifications, UI state (fans state/config changes out to both tray and window)
 - **`io_service.go`**: Text output, WebSocket server
@@ -211,6 +212,7 @@ Related constants:
   - `disk_linux.go`: Disk space checking (Linux)
   - `disk_stub.go`: Stub implementation
   - `sanitize.go`: Transcript sanitization (token cleanup, whitespace)
+- **`dictionary/`**: Replaces misrecognized words in transcripts with the spelling from `dictionary.yaml`, for every engine
 - **`ipc/`**: Inter-process communication (CLI ↔ daemon via Unix sockets)
   - `server.go`: IPC server (socket listener, handler registry)
   - `client.go`: IPC client (request sender with timeout)

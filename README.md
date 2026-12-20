@@ -45,11 +45,12 @@ https://github.com/user-attachments/assets/b798f350-c6a8-4408-83eb-51eef392a731
 - **Voice typing or clipboard mode**
 - **Flexible audio recording**: arecord (ALSA) or ffmpeg (PulseAudio/PipeWire), see [audio pipeline](docs/AUDIO_PIPELINE_DIAGRAM.txt)
 - **Multi-language support, custom hotkey binding, visual notifications**
+- **Dictionary**: teach Dabri the names and terms the model gets wrong. In the main window, enter the correct word and how it was misheard (separate several variants with commas), or use the [CLI](docs/CLI_USAGE.md#dictionary). **Show Dictionary File** in the tray opens the whole list. Changes apply from the next dictation
 - **Model management**: switch between Whisper models (base, small, medium, large-v3-turbo, large-v3), NVIDIA Parakeet TDT 0.6B v3 and Parakeet Ultra via tray or CLI
 
 ## Scripting and automation
 
-Recording, transcripts and model switching are also CLI commands. `dabri stop --json` returns the transcript as JSON, so a shell script can act on what you said:
+Recording, transcripts, the dictionary and model switching are also CLI commands. `dabri stop --json` returns the transcript as JSON, so a shell script can act on what you said:
 
 ```bash
 # Voice command → smart home action

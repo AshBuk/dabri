@@ -6,6 +6,7 @@ package loaders
 import (
 	"os"
 	"path/filepath"
+	"reflect"
 	"testing"
 
 	"github.com/AshBuk/dabri/v2/config/models"
@@ -124,6 +125,45 @@ general:
 				tt.checkValues(t, config)
 			}
 		})
+	}
+}
+
+func TestDictionaryFile(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "dictionary.yaml")
+	if got, err := LoadDictionary(path); err != nil || len(got) != 0 {
+		t.Errorf("missing file: %v, err %v", got, err)
+	}
+	for _, tt := range []struct {
+		words models.Dictionary
+		lines string
+	}{
+		{models.Dictionary{}, ""},
+		{models.Dictionary{"C++": {"see plus plus"}, "Dabri": {"dabry", "debry"}, "PipeWire": nil}, "C++: see plus plus\nDabri: dabry, debry\nPipeWire: \"\"\n"},
+	} {
+		if err := SaveDictionary(path, tt.words); err != nil {
+			t.Fatal(err)
+		}
+		if data, _ := os.ReadFile(path); string(data) != dictionaryHeader+tt.lines {
+			t.Errorf("saved file = %q", data)
+		}
+		if got, err := LoadDictionary(path); err != nil || !reflect.DeepEqual(got, tt.words) {
+			t.Errorf("loaded %v, err %v", got, err)
+		}
+	}
+	for content, ok := range map[string]bool{
+		"---\n":                        true, // No words, but ready to take one
+		"null":                         true,
+		"Dabri: dabry\nDabri: debry\n": false,
+		"Dabri: dabry\n---\nC++: x\n":  false,
+		"null: hello":                  false,
+		"\" \": hello":                 false,
+	} {
+		if err := os.WriteFile(path, []byte(content), 0o600); err != nil {
+			t.Fatal(err)
+		}
+		if got, err := LoadDictionary(path); (err == nil) != ok || ok && got == nil {
+			t.Errorf("%q: loaded %#v, err %v", content, got, err)
+		}
 	}
 }
 

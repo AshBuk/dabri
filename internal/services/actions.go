@@ -163,6 +163,25 @@ func (c *ServiceContainer) toggleNotifications() error {
 	return nil
 }
 
+// showDictionary opens the dictionary file in the system editor.
+func (c *ServiceContainer) showDictionary() error {
+	path, err := c.Config.DictionaryFile()
+	if err != nil {
+		return err
+	}
+	return c.UI.OpenFile(path)
+}
+
+// addToDictionary adds a word from the window and reports the outcome as a desktop notification.
+func (c *ServiceContainer) addToDictionary(word, misspellings string) error {
+	if err := c.Config.AddToDictionary(word, misspellings); err != nil {
+		c.UI.ShowNotification("Dictionary", err.Error())
+		return err
+	}
+	c.UI.ShowNotification("Dictionary", "Added: "+word)
+	return nil
+}
+
 // rebindHotkey captures the next key combo and binds it to the action.
 func (c *ServiceContainer) rebindHotkey(action string) error {
 	c.UI.ShowNotification("Rebind Hotkey", "Press new hotkey… (Esc to cancel)")

@@ -59,6 +59,9 @@ func (a *App) registerIPCHandlers(server *ipc.Server) {
 	server.Register("last-transcript", a.ipcHandleLastTranscript)
 	server.Register("set-model", a.ipcHandleSetModel)
 	server.Register("delete-model", a.ipcHandleDeleteModel)
+	server.Register("dictionary", a.ipcHandleDictionary)
+	server.Register("add-to-dictionary", a.ipcHandleAddToDictionary)
+	server.Register("remove-from-dictionary", a.ipcHandleRemoveFromDictionary)
 }
 
 // ipcHandleStartRecording Command handler - starts audio recording
@@ -167,4 +170,33 @@ func (a *App) ipcHandleDeleteModel(req ipc.Request) (ipc.Response, error) {
 	return ipc.NewSuccessResponse("model deleted", map[string]any{
 		"model": modelID,
 	}), nil
+}
+
+// ipcHandleDictionary Command handler - returns the dictionary
+func (a *App) ipcHandleDictionary(ipc.Request) (ipc.Response, error) {
+	dictionary, err := a.Services.Config.Dictionary()
+	if err != nil {
+		return ipc.Response{}, err
+	}
+	return ipc.NewSuccessResponse("dictionary", map[string]any{
+		"dictionary": dictionary,
+	}), nil
+}
+
+// ipcHandleAddToDictionary Command handler - adds a word with comma-separated misspellings
+func (a *App) ipcHandleAddToDictionary(req ipc.Request) (ipc.Response, error) {
+	word := req.Params["word"]
+	if err := a.Services.Config.AddToDictionary(word, req.Params["misspellings"]); err != nil {
+		return ipc.Response{}, err
+	}
+	return ipc.NewSuccessResponse("Added to the dictionary: "+word, nil), nil
+}
+
+// ipcHandleRemoveFromDictionary Command handler - removes a word with its misspellings
+func (a *App) ipcHandleRemoveFromDictionary(req ipc.Request) (ipc.Response, error) {
+	word := req.Params["word"]
+	if err := a.Services.Config.RemoveFromDictionary(word); err != nil {
+		return ipc.Response{}, err
+	}
+	return ipc.NewSuccessResponse("Removed from the dictionary: "+word, nil), nil
 }

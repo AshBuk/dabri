@@ -4,7 +4,6 @@
 package main
 
 import (
-	"encoding/json"
 	"fmt"
 	"os"
 
@@ -12,8 +11,6 @@ import (
 
 	"github.com/AshBuk/dabri/v2/config"
 	"github.com/AshBuk/dabri/v2/internal/constants"
-	"github.com/AshBuk/dabri/v2/internal/ipc"
-	"github.com/AshBuk/dabri/v2/internal/utils"
 	"github.com/AshBuk/dabri/v2/stt/providers"
 )
 
@@ -75,30 +72,7 @@ func runModelMutation(cmd *cobra.Command, ipcCommand, modelID string) error {
 	if constants.ModelByID(modelID) == nil {
 		return fmt.Errorf("unknown model: %s (use 'dabri model list' to see available models)", modelID)
 	}
-
-	socketPath, _ := cmd.Flags().GetString("socket")
-	jsonOutput, _ := cmd.Flags().GetBool("json")
-	timeoutSec, _ := cmd.Flags().GetInt("timeout")
-
-	if socketPath == "" {
-		socketPath = utils.GetDefaultSocketPath()
-	}
-	timeout := deriveTimeout(cmd.Name(), timeoutSec)
-
-	req := ipc.Request{
-		Command: ipcCommand,
-		Params:  map[string]string{"model": modelID},
-	}
-	resp, err := ipc.SendRequest(socketPath, req, timeout)
-	if err != nil {
-		return err
-	}
-
-	if jsonOutput {
-		return json.NewEncoder(os.Stdout).Encode(resp)
-	}
-	printResponse(cmd.Name(), resp)
-	return nil
+	return runIPCCommand(cmd, ipcCommand, map[string]string{"model": modelID})
 }
 
 func activeModelID() string {

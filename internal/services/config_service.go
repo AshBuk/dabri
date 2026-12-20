@@ -5,10 +5,15 @@ package services
 
 import (
 	"fmt"
+	"os"
+	"path/filepath"
+	"slices"
+	"strings"
 	"sync"
 	"sync/atomic"
 
 	"github.com/AshBuk/dabri/v2/config"
+	"github.com/AshBuk/dabri/v2/config/models"
 	"github.com/AshBuk/dabri/v2/internal/constants"
 	"github.com/AshBuk/dabri/v2/internal/logger"
 )
@@ -184,6 +189,69 @@ func (cs *ConfigService) UpdateHotkey(action, combo string) error {
 		cs.uiService.UpdateSettings(cs.GetConfig())
 	}
 	return nil
+}
+
+// Dictionary reads the dictionary file, so edits made by hand apply without a restart
+func (cs *ConfigService) Dictionary() (models.Dictionary, error) {
+	cs.mu.Lock()
+	defer cs.mu.Unlock()
+	return config.LoadDictionary(cs.dictionaryPath())
+}
+
+// DictionaryFile returns the path of the dictionary file, creating the file if needed
+func (cs *ConfigService) DictionaryFile() (string, error) {
+	path := cs.dictionaryPath()
+	if _, err := os.Stat(path); !os.IsNotExist(err) {
+		return path, err
+	}
+	return path, cs.updateDictionary(func(models.Dictionary) error { return nil })
+}
+
+// AddToDictionary adds comma-separated misspellings of a word, keeping the ones it already has
+func (cs *ConfigService) AddToDictionary(word, misspellings string) error {
+	word = strings.TrimSpace(word)
+	if word == "" || strings.Contains(word, ",") {
+		return fmt.Errorf("expected one correct spelling, got %q", word)
+	}
+	return cs.updateDictionary(func(d models.Dictionary) error {
+		list := d[word]
+		for _, m := range models.SplitMisspellings(misspellings) {
+			if !slices.Contains(list, m) {
+				list = append(list, m)
+			}
+		}
+		d[word] = list
+		return nil
+	})
+}
+
+// RemoveFromDictionary removes a word with its misspellings
+func (cs *ConfigService) RemoveFromDictionary(word string) error {
+	return cs.updateDictionary(func(d models.Dictionary) error {
+		if _, ok := d[word]; !ok {
+			return fmt.Errorf("not in the dictionary: %s", word)
+		}
+		delete(d, word)
+		return nil
+	})
+}
+
+// updateDictionary applies fn to the words in the file. A file with a typo is left as it is
+func (cs *ConfigService) updateDictionary(fn func(models.Dictionary) error) error {
+	cs.mu.Lock()
+	defer cs.mu.Unlock()
+	dictionary, err := config.LoadDictionary(cs.dictionaryPath())
+	if err != nil {
+		return err
+	}
+	if err := fn(dictionary); err != nil {
+		return err
+	}
+	return config.SaveDictionary(cs.dictionaryPath(), dictionary)
+}
+
+func (cs *ConfigService) dictionaryPath() string {
+	return filepath.Join(filepath.Dir(cs.configFile), config.DictionaryFileName)
 }
 
 // Shutdown ensures final configuration state is saved before termination

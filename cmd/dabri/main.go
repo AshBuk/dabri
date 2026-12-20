@@ -16,7 +16,7 @@ import (
 // Command Router — two execution modes:
 //
 //	→ Root (no subcommand): daemon — app.NewApp() → Initialize() → RunAndWait()
-//	→ Subcommands (client): start/stop/toggle/status/transcript/model → IPC
+//	→ Subcommands (client): start/stop/toggle/status/transcript/model/dictionary → IPC
 var rootCmd = &cobra.Command{
 	Use:   "dabri",
 	Short: "Linux STT",
@@ -35,6 +35,7 @@ func init() {
 	addDaemonFlags(rootCmd)
 	addCLICommands(rootCmd)
 	addModelCommand(rootCmd)
+	addDictionaryCommand(rootCmd)
 }
 
 func main() {

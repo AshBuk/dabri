@@ -259,7 +259,52 @@ func (m *gtkManager) buildGrid() (*gtk.Grid, error) {
 		return nil, err
 	}
 	m.attachRow(grid, 5, "Hotkey mode", m.modeCombo)
-	return grid, nil
+	return grid, m.addDictionaryRows(grid, 6)
+}
+
+// addDictionaryRows adds a form that saves a word and its misspellings to the dictionary.
+func (m *gtkManager) addDictionaryRows(grid *gtk.Grid, row int) error {
+	word, err := gtk.EntryNew()
+	if err != nil {
+		return err
+	}
+	word.SetPlaceholderText("Wi-Fi")
+	misspellings, err := gtk.EntryNew()
+	if err != nil {
+		return err
+	}
+	misspellings.SetPlaceholderText("why fi")
+	button, err := gtk.ButtonNewWithLabel("Add to Dictionary")
+	if err != nil {
+		return err
+	}
+	add := func() {
+		w, _ := word.GetText()
+		list, _ := misspellings.GetText()
+		if a := m.act(); a.OnAddToDictionary != nil && w != "" {
+			go m.run("dictionary update", func() error {
+				if err := a.OnAddToDictionary(w, list); err != nil {
+					return err
+				}
+				idle(func() {
+					nextWord, _ := word.GetText()
+					nextList, _ := misspellings.GetText()
+					if nextWord == w && nextList == list { // Keep the next word if it is already being typed
+						word.SetText("")
+						misspellings.SetText("")
+					}
+				})
+				return nil
+			})
+		}
+	}
+	word.Connect("activate", add)
+	misspellings.Connect("activate", add)
+	button.Connect("clicked", add)
+	m.attachRow(grid, row, "Correct word", word)
+	m.attachRow(grid, row+1, "Misheard as", misspellings)
+	grid.Attach(button, 1, row+2, 1, 1)
+	return nil
 }
 
 // newCombo fills a combo box and selects active before connecting onSelect,

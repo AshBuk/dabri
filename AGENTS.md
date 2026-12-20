@@ -112,7 +112,7 @@ make help
 ```
 
 ## Project Structure
-- `cmd/dabri/` - Main entry point (main.go, daemon.go, commands.go, model.go) — cobra-based CLI
+- `cmd/dabri/` - Main entry point (main.go, daemon.go, commands.go, model.go, dictionary.go) — cobra-based CLI
 - `hotkeys/` - Hotkey handling
 - `audio/` - Audio recording
 - `stt/` - Speech recognition (Whisper and Parakeet models)
@@ -124,7 +124,7 @@ make help
 - `build/` - Build artifacts
 
 ## Configuration
-Config location: `~/.config/dabri/config.yaml`
+Config location: `~/.config/dabri/config.yaml`, dictionary: `~/.config/dabri/dictionary.yaml`
 
 ## Dependencies
 - Go 1.26.11

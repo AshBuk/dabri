@@ -10,6 +10,7 @@ import (
 
 	"github.com/AshBuk/dabri/v2/audio/processing"
 	"github.com/AshBuk/dabri/v2/config"
+	"github.com/AshBuk/dabri/v2/config/models"
 	"github.com/AshBuk/dabri/v2/hotkeys/adapters"
 	"github.com/AshBuk/dabri/v2/internal/logger"
 	"github.com/AshBuk/dabri/v2/internal/ui/window"
@@ -56,6 +57,8 @@ type UIServiceInterface interface {
 
 	// ShowConfigFile opens the config file in the system editor
 	ShowConfigFile() error
+	// OpenFile opens a file in the system editor, or its directory if that fails
+	OpenFile(path string) error
 	// ShowAboutPage opens the about page in the browser
 	ShowAboutPage() error
 
@@ -108,6 +111,14 @@ type ConfigServiceInterface interface {
 	UpdateHotkeyMode(mode string) error
 	// UpdateHotkey changes the key binding for the given action
 	UpdateHotkey(action, combo string) error
+	// Dictionary returns the words the model gets wrong
+	Dictionary() (models.Dictionary, error)
+	// DictionaryFile returns the path of the dictionary file, creating the file if needed
+	DictionaryFile() (string, error)
+	// AddToDictionary adds comma-separated misspellings of a word
+	AddToDictionary(word, misspellings string) error
+	// RemoveFromDictionary removes a word with its misspellings
+	RemoveFromDictionary(word string) error
 
 	// Shutdown releases config resources
 	Shutdown() error

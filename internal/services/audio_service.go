@@ -15,8 +15,8 @@ import (
 	"github.com/AshBuk/dabri/v2/audio/processing"
 	"github.com/AshBuk/dabri/v2/config"
 	"github.com/AshBuk/dabri/v2/internal/constants"
+	"github.com/AshBuk/dabri/v2/internal/dictionary"
 	"github.com/AshBuk/dabri/v2/internal/logger"
-	"github.com/AshBuk/dabri/v2/internal/utils"
 	"github.com/AshBuk/dabri/v2/stt"
 )
 
@@ -157,11 +157,10 @@ func (as *AudioService) HandleStopRecordingSync(ctx context.Context) (string, er
 	if err != nil {
 		return "", err
 	}
-	sanitized := utils.SanitizeTranscript(transcript)
 	as.mu.Lock()
-	as.lastTranscript = sanitized
+	as.lastTranscript = transcript
 	as.mu.Unlock()
-	return sanitized, nil
+	return transcript, nil
 }
 
 // cleanupRecording removes the captured WAV. Errors are ignored: temp
@@ -415,7 +414,13 @@ func (as *AudioService) transcribeWithCurrentEngine(ctx context.Context, audioFi
 	if as.engine == nil {
 		return "", fmt.Errorf("engine not available")
 	}
-	return as.engine.TranscribeWithContext(ctx, audioFile)
+	transcript, err := as.engine.TranscribeWithContext(ctx, audioFile)
+	words, dictErr := as.cfg.Dictionary()
+	if dictErr != nil { // A typo in the file must not cost the user the transcript
+		as.logger.Warning("Dictionary not applied: %v", dictErr)
+		as.ui.ShowNotification("Dictionary", "Not applied: "+dictErr.Error())
+	}
+	return dictionary.Apply(words, transcript), err
 }
 
 // handleTranscriptionResult processes transcription results
@@ -424,21 +429,20 @@ func (as *AudioService) handleTranscriptionResult(transcript string, err error) 
 		as.handleTranscriptionError(err)
 		return
 	}
-	sanitized := utils.SanitizeTranscript(transcript)
 	as.mu.Lock()
-	as.lastTranscript = sanitized
+	as.lastTranscript = transcript
 	as.mu.Unlock()
 
-	if sanitized == "" {
+	if transcript == "" {
 		as.handleEmptyTranscript()
 		return
 	}
-	as.logger.Info("Transcription result: %s", sanitized)
+	as.logger.Info("Transcription result: %s", transcript)
 
 	// Output text
 	if as.io != nil {
-		err := as.io.OutputText(sanitized)
-		as.io.CompleteTranscription(sanitized)
+		err := as.io.OutputText(transcript)
+		as.io.CompleteTranscription(transcript)
 		if err != nil {
 			as.logger.Error("Failed to output text: %v", err)
 			if as.ui != nil {

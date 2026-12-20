@@ -24,6 +24,7 @@ type TrayManager struct {
 	onToggle          func() error
 	onShowWindow      func()
 	onShowConfig      func() error
+	onShowDictionary  func() error
 	onShowAbout       func() error
 	onResetToDefaults func() error
 	config            atomic.Pointer[config.Config] // Latest snapshot from UpdateSettings
@@ -34,6 +35,7 @@ type TrayManager struct {
 	toggleItem       *systray.MenuItem
 	settingsItem     *systray.MenuItem
 	showConfigItem   *systray.MenuItem
+	dictionaryItem   *systray.MenuItem
 	aboutItem        *systray.MenuItem
 	reloadConfigItem *systray.MenuItem
 	exitItem         *systray.MenuItem
@@ -105,6 +107,11 @@ func (tm *TrayManager) SetShowWindowAction(onShowWindow func()) {
 	tm.onShowWindow = onShowWindow
 }
 
+// SetShowDictionaryAction wires the "Show Dictionary File" menu item callback
+func (tm *TrayManager) SetShowDictionaryAction(onShowDictionary func() error) {
+	tm.onShowDictionary = onShowDictionary
+}
+
 // Start initializes and starts the system tray icon and menu
 func (tm *TrayManager) Start() {
 	// Initialize context for background handlers
@@ -145,6 +152,7 @@ func (tm *TrayManager) onReady() {
 	systray.AddSeparator()
 	// Config actions
 	tm.showConfigItem = systray.AddMenuItem("Show Config File", "Open configuration file")
+	tm.dictionaryItem = systray.AddMenuItem("Show Dictionary File", "Open the words the model gets wrong")
 	tm.reloadConfigItem = systray.AddMenuItem("Reset to Defaults", "Reset all settings to default values")
 	tm.aboutItem = systray.AddMenuItem("About", "About Dabri")
 
@@ -197,6 +205,8 @@ func (tm *TrayManager) handleMenuClicks() {
 			tm.runClick("Toggle recording", "Error toggling recording", tm.onToggle)
 		case <-tm.showConfigItem.ClickedCh:
 			tm.runClick("Show config", "Error showing config", tm.onShowConfig)
+		case <-tm.dictionaryItem.ClickedCh:
+			tm.runClick("Show dictionary", "Error showing dictionary", tm.onShowDictionary)
 		case <-tm.aboutItem.ClickedCh:
 			tm.runClick("About", "Error showing about", tm.onShowAbout)
 		case <-tm.reloadConfigItem.ClickedCh:

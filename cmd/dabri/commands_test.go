@@ -39,6 +39,9 @@ func TestPrintResponse(t *testing.T) {
 		{"transcript", nil, "No transcript available.\n"},
 		{"set", map[string]any{"model": "base"}, "Model switched to: base\n"},
 		{"delete", nil, ""},
+		{"list", nil, "The dictionary is empty.\n"},
+		{"list", map[string]any{"dictionary": map[string]any{"kubectl": []any{"cube ctl", "cubectl"}, "PipeWire": nil}},
+			"PipeWire\nkubectl: cube ctl, cubectl\n"},
 		{"status", map[string]any{
 			"recording": false,
 			"config":    map[string]any{"model": "small", "language": ""},
