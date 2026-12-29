@@ -1,223 +1,228 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About Dabri</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 20px;
-            line-height: 1.6;
-            background-color: #000000;
-            color: #ffffff;
-        }
-        .header {
-            margin-bottom: 30px;
-        }
-        .sr-only {
-            position: absolute;
-            width: 1px;
-            height: 1px;
-            padding: 0;
-            margin: -1px;
-            overflow: hidden;
-            clip: rect(0, 0, 0, 0);
-            white-space: nowrap;
-            border: 0;
-        }
-        .wordmark {
-            width: 100%;
-            max-width: 420px;
-            margin-bottom: 16px;
-        }
-        .wordmark svg {
-            width: 100%;
-            height: auto;
-            display: block;
-        }
-        .header-text p {
-            margin: 5px 0 0 0;
-            color: #cccccc;
-            font-size: 1.1em;
-        }
-        h2 {
-            color: #4a90e2;
-            border-bottom: 2px solid #4a90e2;
-            padding-bottom: 5px;
-        }
-        h3 {
-            color: #4a90e2;
-            font-size: 1.2em;
-        }
-        .planned-features {
-            border-bottom: 2px solid #4a90e2;
-            padding-bottom: 5px;
-            margin-bottom: 15px;
-        }
-        ul {
-            list-style-type: none;
-            padding-left: 0;
-        }
-        li {
-            margin: 8px 0;
-            padding-left: 20px;
-            position: relative;
-        }
-        li:before {
-            content: "▶";
-            color: #4a90e2;
-            position: absolute;
-            left: 0;
-        }
-        a {
-            color: #4a90e2;
-            text-decoration: none;
-        }
-        a:hover {
-            color: #7b68ee;
-            text-decoration: underline;
-        }
-        .section {
-            margin-bottom: 30px;
-        }
-        .link-group {
-            background-color: #111;
-            padding: 15px;
-            border-radius: 8px;
-            margin: 15px 0;
-            border-left: 4px solid #4a90e2;
-        }
-        .link-group p {
-            margin: 0 0 10px 0;
-            color: #ccc;
-            font-size: 0.95em;
-        }
-        .link-large {
-            display: block;
-            margin: 15px 0;
-            font-size: 1.3em;
-        }
-        .link-large.inline {
-            display: inline-block;
-            margin: 8px 15px 8px 0;
-        }
-        .sponsor-buttons {
-            margin: 20px 0;
-            text-align: center;
-        }
-        .sponsor-btn {
-            display: inline-block;
-            margin: 10px;
-            padding: 12px 24px;
-            border-radius: 6px;
-            text-decoration: none;
-            font-weight: bold;
-            font-size: 1.1em;
-        }
-        .sponsor-btn.github {
-            background-color: #24292f;
-            color: white;
-        }
-        .sponsor-btn.paypal {
-            background-color: #00457C;
-            color: white;
-        }
-        .sponsor-btn:hover {
-            opacity: 0.8;
-        }
-        .copyright {
-            margin-top: 40px;
-            padding-top: 20px;
-            border-top: 1px solid #333;
-            text-align: center;
-            color: #888;
-            font-size: 0.9em;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About Dabri</title>
+<meta name="description" content="Offline voice typing for Linux. Press a hotkey, speak, and the text appears at your cursor. Whisper and Parakeet run on your own machine. MIT.">
+<style>
+:root{color-scheme:light dark;
+  --blue:light-dark(#185fa5,#134f8b);--navy:light-dark(#0d2440,#081729);
+  --bg:light-dark(#fff,#0d2440);--ink:light-dark(#0d2440,#eaf3fd);--soft:light-dark(#48607c,#a9c3e0);
+  --sky:light-dark(#b9d7f7,#17395f);--line:light-dark(#c3d3e4,#2b4a6e);--link:light-dark(#185fa5,#99c1f1);
+  --bar:light-dark(#185fa5,#99c1f1);--bar2:light-dark(#6f8fb1,#5f83aa);--focus:#ff5b4d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Red Hat Display",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,dl,dd,figure{margin:0}
+h1,h2{font-weight:700;line-height:1.05;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(32px,4.6vw,52px)}h2{font-size:clamp(30px,3.8vw,44px)}h3{font-size:21px;line-height:1.25}
+p{max-width:62ch}a{color:var(--link);text-underline-offset:.2em}
+code,pre{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14.5px;font-variant-ligatures:none}
+code{overflow-wrap:anywhere}pre{margin:0;overflow-x:auto;line-height:1.7}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}
+.in{max-width:1240px;margin-inline:auto}
+.lead{margin-top:16px;color:var(--soft)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(32px,5vw,72px)}
+
+.hero{background:var(--blue);color:#fff;overflow:hidden;padding-top:0}
+.hero a{color:#fff}.hero .aid a{color:var(--ink)}
+nav{display:flex;flex-wrap:wrap;gap:0 24px;padding-block:14px}
+nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}nav a:hover{text-decoration:underline}
+nav a:last-child{margin-left:auto}
+@media(max-width:480px){nav{column-gap:9px;font-size:14.5px}}
+.mark{display:block;width:100%;height:auto;overflow:visible;margin-block:clamp(20px,3vw,40px) clamp(28px,4vw,56px)}
+.mark .w{fill:none;stroke:#fff;stroke-linecap:round;stroke-width:15}
+.pitch{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:24px clamp(32px,5vw,72px);align-items:start}
+.go{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.go a{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:12px;border:2px solid #fff;font-weight:700;text-decoration:none}
+.aid{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:24px}
+.aid a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:12px;background:var(--sky);font-weight:700;text-decoration:none}
+.go a:first-child{background:#fff;color:#0d2440}
+kbd{font:inherit;font-weight:700;border:1.5px solid currentColor;border-bottom-width:3px;border-radius:6px;padding:0 .4em;white-space:nowrap}
+
+
+.pk{list-style:none;padding:0;margin-top:36px;border-top:2px solid var(--ink)}
+.pk li{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) auto;gap:8px 28px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
+.pk span{display:block;color:var(--soft);font-size:15px}
+.pk button{font:inherit;font-weight:700;min-height:44px;min-width:92px;border-radius:10px;border:1.5px solid var(--ink);background:none;color:inherit;cursor:pointer}
+.pk button:hover{background:var(--ink);color:var(--bg)}
+@media(max-width:700px){.pk li{grid-template-columns:minmax(0,1fr) auto}.pk pre{grid-column:1/-1;grid-row:2}}
+
+.sky{background:var(--sky)}.sky .lead,.sky .note{color:var(--ink)}
+.lang{display:grid;grid-template-columns:78px minmax(0,1fr);gap:6px 14px;align-items:center;margin-top:22px}
+.lang h3{grid-row:span 2;font-size:17px}
+.b{display:flex;align-items:center;gap:10px;font-weight:700;white-space:nowrap}
+.b i{display:block;height:26px;width:calc(var(--v)*6.4%);background:var(--bar);border-radius:0 5px 5px 0;flex:none}
+.b.s i{background:var(--bar2)}.b.s{font-weight:400}
+.fig{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:22px}
+.fig dt{border-top:10px solid var(--bar);padding-top:12px}.fig .s dt{border-color:var(--bar2)}
+.fig dd{font-size:clamp(44px,6vw,76px);font-weight:700;line-height:1.1;letter-spacing:-.04em;white-space:nowrap}
+.note{margin-top:28px;font-size:15.5px}
+
+.ink{background:var(--navy);color:#eaf3fd}.ink .lead,.ink p{color:#a9c3e0}.ink a{color:#99c1f1}
+.ic{width:1em;height:1em;margin-right:.35em;vertical-align:-.13em;fill:none;stroke:#99c1f1;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:36px clamp(32px,5vw,72px);margin-top:36px}
+.why dt{font-weight:700;font-size:22px;line-height:1.3}.why dd{margin-top:8px;max-width:58ch}.why .ic{stroke:var(--link)}
+.ink h2{font-size:clamp(26px,3vw,38px)}
+.ink h2+p{margin-top:16px}.ink pre{margin-top:24px;padding:22px 0;border-block:1px solid #2b4a6e;color:#eaf3fd}
+.ink pre b{font-weight:400;color:#99c1f1}
+
+.no{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:32px clamp(32px,5vw,72px);margin-top:36px}
+.no dt{font-weight:700;font-size:20px;line-height:1.3}.no dd{margin-top:6px;color:var(--soft)}
+table{width:100%;border-collapse:collapse;margin-top:28px}
+th{text-align:left;font-weight:400;color:var(--soft);font-size:15px}
+th,td{padding:12px 12px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{font-weight:700}td:nth-child(2),th:nth-child(2){text-align:right;white-space:nowrap;padding-right:24px;font-variant-numeric:tabular-nums}
+@media(max-width:600px){table{font-size:15px}}
+
+footer{background:var(--blue);color:#fff}footer a{color:#fff}
+footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center}
+footer .band{padding-block:36px}footer a{display:inline-flex;align-items:center;min-height:44px}footer span{margin-right:auto}
+@media(prefers-reduced-motion:no-preference){
+  .mark .w{animation:w 3.6s ease-in-out infinite;animation-delay:calc(var(--i)*.16s)}
+  @keyframes w{0%,55%,100%{opacity:var(--o)}20%{opacity:1}}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.mark .w{opacity:var(--o)}
+</style>
 </head>
 <body>
-    <div class="header">
-        <h1 class="sr-only">Dabri</h1>
-        <div class="wordmark" role="img" aria-hidden="true">
-            <svg xmlns="http://www.w3.org/2000/svg" width="960" height="240" viewBox="0 0 960 240">
-                <rect width="960" height="240" rx="48" fill="#185FA5"/>
-                <text x="420" y="172" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="144" font-weight="700" fill="#FFFFFF">Dabri</text>
-                <path d="M740 55 Q800 120 740 185" fill="none" stroke="#FFFFFF" stroke-width="16" stroke-linecap="round" opacity="1"/>
-                <path d="M775 35 Q845 120 775 205" fill="none" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round" opacity="0.55"/>
-            </svg>
-        </div>
-        <div class="header-text">
-            <p>Voice-to-text Linux application with offline speech recognition</p>
-            <p style="color: #888; font-size: 0.9em; margin-top: 2px;">Version {{VERSION}}</p>
-        </div>
+<header class="band hero"><div class="in">
+  <nav aria-label="Main"><a href="#why">Why</a><a href="#install">Install</a><a href="#measured">Benchmark</a><a href="#scripting">Scripting</a><a href="#limits">Limits</a><a href="https://github.com/AshBuk/dabri">GitHub</a></nav>
+  <svg class="mark" viewBox="213 40 800 160" role="img" aria-label="Dabri">
+    <path fill="#fff" d="M240.2 87.5V151.5H249.9Q266.5 151.5 275.3 143.3Q284 135.1 284 119.4Q284 103.8 275.3 95.6Q266.6 87.5 249.9 87.5ZM213.1 67H241.7Q265.6 67 277.3 70.4Q289 73.8 297.4 82Q304.8 89.1 308.3 98.4Q311.9 107.7 311.9 119.4Q311.9 131.3 308.3 140.6Q304.8 149.9 297.4 157Q288.9 165.2 277.1 168.6Q265.3 172 241.7 172H213.1ZM366.8 136.6Q359 136.6 355 139.2Q351 141.9 351 147.1Q351 151.9 354.2 154.6Q357.4 157.3 363.1 157.3Q370.2 157.3 375.1 152.2Q379.9 147.1 379.9 139.4V136.6ZM405.3 127.1V172H379.9V160.3Q374.9 167.5 368.5 170.8Q362.2 174 353.1 174Q340.9 174 333.3 166.9Q325.6 159.8 325.6 148.4Q325.6 134.5 335.2 128.1Q344.7 121.6 365.1 121.6H379.9V119.6Q379.9 113.6 375.2 110.9Q370.5 108.1 360.5 108.1Q352.4 108.1 345.5 109.7Q338.5 111.3 332.5 114.6V95.4Q340.6 93.4 348.8 92.4Q356.9 91.4 365.1 91.4Q386.4 91.4 395.8 99.8Q405.3 108.2 405.3 127.1ZM470.6 155.8Q478.7 155.8 483 149.9Q487.2 143.9 487.2 132.7Q487.2 121.4 483 115.5Q478.7 109.6 470.6 109.6Q462.5 109.6 458.2 115.6Q453.9 121.5 453.9 132.7Q453.9 143.9 458.2 149.8Q462.5 155.8 470.6 155.8ZM453.9 104.8Q459.1 97.9 465.4 94.6Q471.8 91.4 480 91.4Q494.5 91.4 503.9 102.9Q513.2 114.5 513.2 132.7Q513.2 150.9 503.9 162.5Q494.5 174 480 174Q471.8 174 465.4 170.8Q459.1 167.5 453.9 160.6V172H428.7V62.6H453.9ZM590.3 114.7Q587 113.1 583.7 112.4Q580.5 111.7 577.1 111.7Q567.4 111.7 562.2 117.9Q557 124.1 557 135.7V172H531.8V93.2H557V106.2Q561.8 98.5 568.1 94.9Q574.4 91.4 583.2 91.4Q584.5 91.4 585.9 91.5Q587.4 91.6 590.2 91.9ZM602.8 93.2H628V172H602.8ZM602.8 62.6H628V83.1H602.8Z"/>
+    <path class="w" style="--i:0;--o:1" d="M676 74Q716 120 676 166"/>
+    <path class="w" style="--i:1;--o:0.72" d="M718 64Q771 120 718 176"/>
+    <path class="w" style="--i:2;--o:0.5" d="M760 54Q826 120 760 186"/>
+    <path class="w" style="--i:3;--o:0.34" d="M802 44Q881 120 802 196"/>
+    <path class="w" style="--i:4;--o:0.22" d="M844 34Q936 120 844 206"/>
+    <path class="w" style="--i:5;--o:0.14" d="M886 24Q991 120 886 216"/>
+    <path class="w" style="--i:6;--o:0.08" d="M928 14Q1046 120 928 226"/>
+  </svg>
+  <div class="pitch">
+    <h1>Voice typing for Linux that stays on your machine</h1>
+    <div>
+      <p>Press or hold the hotkey (<kbd>Alt+R</kbd> by default) and speak. The text appears where your cursor is. Whisper or Parakeet runs on your own GPU or CPU, so there is no account and no cloud.</p>
+      <div class="go"><a href="https://flathub.org/apps/io.github.ashbuk.dabri">Get it on Flathub</a><a href="#install">Other packages</a></div>
+      <p class="aid">Free and open source. You can support the app's maintenance. <a href="https://github.com/sponsors/AshBuk">Sponsor</a></p>
     </div>
+  </div>
+</div></header>
 
-    <div class="section">
-        <h2>About</h2>
-        <p>Dabri runs quietly in the background and integrates into the system tray for convenient management.</p>
-        <p>It can also be invoked as a CLI tool (see <a href="https://github.com/AshBuk/dabri/blob/master/docs/CLI_USAGE.md" target="_blank"><strong>CLI Usage Guide</strong></a>) for scripting purposes.</p>
-        <p>Other programs can use the WebSocket API on <code>localhost:8080</code>: it starts and stops recording and returns the transcript. It is off by default, enable it with <code>web_server.enabled: true</code> in the config.</p>
+<main>
+<section class="band sky" id="why"><div class="in">
+  <h2>Why Dabri</h2>
+  <dl class="why">
+    <div><dt><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5h14a3 3 0 0 1 3 3v11a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3v-11a3 3 0 0 1 3-3zM2 9h20M18 6.3h.01"/></svg>Native to the Linux desktop</dt><dd>Written in Go, with a GTK window and a tray icon. Hotkeys and typing go through the portals of your desktop where it has them. There is no browser engine inside.</dd></div>
+    <div><dt><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM10 10h4v4h-4zM9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg>One engine for both model families</dt><dd>whisper.cpp runs Whisper and Parakeet, on the GPU through Vulkan or on the CPU. The packages carry only the libraries Dabri uses, without Python or CUDA. The Fedora package takes 78 MB on disk, plus the model.</dd></div>
+    <div><dt><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h5M15 6h5M15 18h5M9 12l6-6M9 12l6 6M4 12h.01"/></svg>Part of your scripts</dt><dd>Dictation fits into a shell pipeline. Other programs can use the optional WebSocket API.</dd></div>
+    <div><dt><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.5-3.5L3 10M3 4.5V10h5.500M4 13a8 8 0 0 0 14.500 3.500L21 14M21 19.500V14h-5.500"/></svg>Falls back when something is missing</dt><dd>From the GPU to the CPU, from typing to the clipboard, from ffmpeg to arecord, and from the hotkey portal to evdev if it has input access.</dd></div>
+  </dl>
+</div></section>
+
+<section class="band" id="install"><div class="in">
+  <h2>Install</h2>
+  <p class="lead">x86_64 and ARM64. X11 and Wayland. Every package is the same app.</p>
+  <ul class="pk">
+    <li><div><h3>Flatpak</h3><span>Any distro, <a href="https://flathub.org/apps/io.github.ashbuk.dabri">Flathub</a></span></div><pre><code>flatpak install flathub io.github.ashbuk.dabri</code></pre><button type="button">Copy</button></li>
+    <li><div><h3>Fedora</h3><span>Native RPM, <a href="https://copr.fedorainfracloud.org/coprs/ashbuk/dabri/">COPR</a></span></div><pre><code>sudo dnf copr enable ashbuk/dabri
+sudo dnf install dabri</code></pre><button type="button">Copy</button></li>
+    <li><div><h3>Arch Linux</h3><span>Built from source, <a href="https://aur.archlinux.org/packages/dabri">AUR</a></span></div><pre><code>yay -S dabri</code></pre><button type="button">Copy</button></li>
+    <li><div><h3>AppImage</h3><span>One file, <a href="https://github.com/AshBuk/dabri/releases/latest">latest release</a></span></div><pre><code>chmod +x dabri-*.AppImage
+./dabri-*.AppImage</code></pre><button type="button">Copy</button></li>
+  </ul>
+</div></section>
+
+<section class="band sky" id="measured"><div class="in">
+  <h2>Measured on a laptop, with the method published</h2>
+  <div class="two" style="margin-top:36px">
+    <div>
+      <h3>Words wrong out of 100, lower is better</h3>
+      <div class="lang"><h3>English</h3><div class="b s"><i style="--v:7.23"></i>7.2 Whisper small</div><div class="b"><i style="--v:5.5"></i>5.5 Parakeet v3</div></div>
+      <div class="lang"><h3>Russian</h3><div class="b s"><i style="--v:12.2"></i>12.2</div><div class="b"><i style="--v:6.08"></i>6.1</div></div>
+      <div class="lang"><h3>German</h3><div class="b s"><i style="--v:10.71"></i>10.7</div><div class="b"><i style="--v:5.43"></i>5.4</div></div>
     </div>
-
-    <div class="section">
-        <h2>Features</h2>
-        <ul>
-            <li>Offline speech-to-text, privacy-first: all processing happens locally</li>
-            <li>Portable: Flatpak and AppImage packages</li>
-            <li>Cross-platform support for X11 and Wayland</li>
-            <li>Linux DEs: native integration with GNOME, KDE, and others</li>
-            <li>GPU + CPU support: Vulkan backend for faster transcription (auto-fallback to CPU)</li>
-            <li>Voice typing or clipboard mode</li>
-            <li>Flexible audio recording: arecord (ALSA) or ffmpeg (PulseAudio/PipeWire), see <a href="https://github.com/AshBuk/dabri/blob/master/docs/AUDIO_PIPELINE_DIAGRAM.txt" target="_blank"><strong>audio pipeline</strong></a></li>
-            <li>Multi-language support, custom hotkey binding, visual notifications</li>
-            <li>Model management: switch between Whisper models (base, small, medium, large-v3-turbo, large-v3), NVIDIA Parakeet TDT 0.6B v3 and Parakeet Ultra via tray or CLI</li>
-        </ul>
+    <div>
+      <h3>Time to transcribe a 10 second phrase</h3>
+      <dl class="fig"><div class="s"><dt>Whisper small, the default</dt><dd>0.28 s</dd></div><div><dt>Parakeet v3 q4_k</dt><dd>0.15 s</dd></div></dl>
+      <p class="note">Integrated Radeon 890M through Vulkan, model already loaded. On the CPU of the same laptop (Ryzen AI 9 HX 370) the best runs took 1.27 s and 0.25 s.</p>
     </div>
+  </div>
+  <p class="note">300 sentences per language from the FLEURS test set. This is one laptop and read speech, which is cleaner than real dictation, so expect more errors in daily use. <a href="https://ashbuk.dev/posts/linux-stt-benchmark/">Full tables with confidence intervals</a>.</p>
+</div></section>
 
-    <div class="section">
-        <h2>Background</h2>
-        <p>Despite the existence of various voice-to-text applications, I couldn't find a suitable solution for my daily use on my Linux OS. Therefore, I decided to create and share my open-source project with the community:</p>
+<section class="band ink" id="scripting"><div class="in two">
+  <div>
+    <h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3.5" width="20" height="17" rx="3"/><path d="M6.5 9l3.5 3-3.5 3M13 15.5h4.5"/></svg>Your voice in a shell script</h2>
+    <p>Dabri is a daemon with a command line. Recording, transcripts, the dictionary and models are all commands, and <code>--json</code> gives output that a script can read.</p>
+    <pre><code><b># append a spoken note to a file</b>
+dabri start
+dabri stop >> ~/notes.md
 
-        <div class="link-group">
-            <p>This is the project repository where you can track the latest updates:</p>
-            <a class="link-large" href="https://github.com/AshBuk/dabri" target="_blank"><strong>GitHub Repository:</strong> https://github.com/AshBuk/dabri</a>
-        </div>
+<b># act on what was said</b>
+dabri stop --json | jq -r '.data.transcript'</code></pre>
+    <p style="margin-top:20px">All commands are in the <a href="https://github.com/AshBuk/dabri/blob/master/docs/CLI_USAGE.md">CLI guide</a>.</p>
+  </div>
+  <div>
+    <h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 2.5H20v19H5.5a2.5 2.5 0 0 1 0-5H20M3 19V5a2.5 2.5 0 0 1 2.5-2.5M8.5 13l3.25-7L15 13M9.6 10.8h4.3"/></svg>Teach it your words</h2>
+    <p>When a model keeps getting a name wrong, add the correct word and what it was misheard as. The fix applies from the next dictation, with any model.</p>
+    <pre><code>dabri dictionary add Wi-Fi "why fi"
 
-        <div class="link-group">
-            <p>I would be grateful if you test it on your Linux environment:</p>
-            <a class="link-large" href="https://github.com/AshBuk/dabri/blob/master/docs/Desktop_Environment_Support.md" target="_blank"><strong>Desktop Environment Support</strong></a>
-        </div>
+<b># model hears</b>  the why fi is slow
+<b># Dabri types</b>  the Wi-Fi is slow</code></pre>
+    <p style="margin-top:20px">You can do the same in the main window. The words live in a plain YAML file.</p>
+  </div>
+</div></section>
 
-        <div class="link-group">
-            <p>If something doesn't work, or doesn't work the way you want... please contribute to the project by opening a bug report:</p>
-            <a class="link-large" href="https://github.com/AshBuk/dabri/issues" target="_blank"><strong>Issues: Report bugs or request features</strong></a>
-        </div>
+<section class="band" id="limits"><div class="in">
+  <h2>Limits</h2>
+  <p class="lead">Dabri works out of the box in most scenarios on most distributions. These parts are limited by the architecture.</p>
+  <dl class="no">
+    <div><dt>Linux only</dt><dd>Dabri is built for the Linux desktop, on X11 and Wayland.</dd></div>
+    <div><dt>No LLM correction</dt><dd>You get what the model heard, with your dictionary applied.</dd></div>
+    <div><dt>Recording length</dt><dd>5 minutes by default, up to 30 in the config.</dd></div>
+    <div><dt>Tray icon on GNOME</dt><dd>Needs the <a href="https://github.com/AshBuk/dabri/blob/master/docs/Desktop_Environment_Support.md#for-system-tray-on-gnome---to-have-full-featured-ux-with-menu">AppIndicator extension</a>.</dd></div>
+    <div><dt>Typing on Hyprland and Sway from the Flatpak</dt><dd>Needs <a href="https://github.com/AshBuk/dabri/blob/master/docs/Desktop_Environment_Support.md#flatpak">uinput access</a>. Without it the text goes to the clipboard.</dd></div>
+    <div><dt>Push-to-talk</dt><dd>The hotkey toggles by default. To record while it is held, <a href="https://github.com/AshBuk/dabri/blob/master/docs/Desktop_Environment_Support.md#input-access-for-push-to-talk-evdev">allow input access</a>.</dd></div>
+  </dl>
+</div></section>
 
-        <div class="link-group">
-            <p>I would be happy to collaborate with developers! You might be interested in:</p>
-            <a class="link-large inline" href="https://github.com/AshBuk/dabri/blob/master/docs/ARCHITECTURE.md" target="_blank"><strong>ARCHITECTURE.md</strong></a>
-            <a class="link-large inline" href="https://github.com/AshBuk/dabri/blob/master/docs/DEVELOPMENT.md" target="_blank"><strong>DEVELOPMENT.md</strong></a>
-            <a class="link-large inline" href="https://github.com/AshBuk/dabri/blob/master/docs/CONTRIBUTING.md" target="_blank"><strong>CONTRIBUTING.md</strong></a>
-        </div>
-    </div>
+<section class="band" style="padding-top:0" id="models"><div class="in two">
+  <div>
+    <h2>Nothing phones home</h2>
+    <p class="lead">Dabri goes online for one thing: downloading a speech model from Hugging Face when you pick one you do not have yet.</p>
+  </div>
+  <div>
+    <h2>Models</h2>
+    <table>
+      <thead><tr><th>Model</th><th>Download</th><th>Languages</th></tr></thead>
+      <tbody>
+        <tr><td>Whisper base</td><td>60 MB</td><td>99</td></tr>
+        <tr><td>Whisper small, default</td><td>190 MB</td><td>99</td></tr>
+        <tr><td>Whisper medium</td><td>539 MB</td><td>99</td></tr>
+        <tr><td>Whisper large-v3-turbo</td><td>574 MB</td><td>99</td></tr>
+        <tr><td>Whisper large-v3</td><td>1081 MB</td><td>99</td></tr>
+        <tr><td>Parakeet Ultra</td><td>416 MB</td><td>25 European</td></tr>
+        <tr><td>Parakeet v3 q4_k</td><td>416 MB</td><td>25 European</td></tr>
+        <tr><td>Parakeet v3 q8_0</td><td>669 MB</td><td>25 European</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div></section>
+</main>
 
-    <div class="section">
-        <p><strong>Native packages for <a href="https://aur.archlinux.org/packages/dabri" target="_blank">Arch (AUR)</a> and <a href="https://copr.fedorainfracloud.org/coprs/ashbuk/dabri/" target="_blank">Fedora (COPR)</a></strong></p>
-        <p><strong><a href="https://flathub.org/apps/io.github.ashbuk.dabri" target="_blank">Flatpak</a></strong> and <strong><a href="https://github.com/AshBuk/dabri/releases" target="_blank">AppImage</a></strong>: cross-distro packages</p>
-    </div>
-
-    <div class="section sponsor-buttons">
-        <h3>Consider supporting development</h3>
-        <a href="https://github.com/sponsors/AshBuk" target="_blank" class="sponsor-btn github">💖 GitHub Sponsors</a>
-        <a href="https://www.paypal.com/donate/?hosted_button_id=R3HZH8DX7SCJG" target="_blank" class="sponsor-btn paypal">PayPal Donate</a>
-    </div>
-
-    <div class="copyright">
-        <p>© 2025 Asher Buk — MIT</p>
-        <p>Sharing with the community for privacy-conscious Linux users</p>
-    </div>
+<footer><div class="band"><div class="in">
+  <span>Dabri {{VERSION}} is made by <a href="https://ashbuk.dev/">Asher Buk</a>. MIT license.</span>
+  <a href="https://github.com/AshBuk/dabri/blob/master/docs/Desktop_Environment_Support.md">Desktop setup</a><a href="https://github.com/AshBuk/dabri/blob/master/docs/CONTRIBUTING.md">Contributing</a><a href="https://github.com/AshBuk/dabri/issues">Report a bug</a><a href="https://github.com/sponsors/AshBuk">Sponsor</a><a href="https://www.paypal.com/donate/?hosted_button_id=R3HZH8DX7SCJG">PayPal</a>
+</div></div></footer>
+<script>
+for (const b of document.querySelectorAll('.pk button')) b.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(b.parentElement.querySelector('code').textContent); b.textContent = 'Copied' }
+  catch { b.textContent = 'Select it' }
+  setTimeout(() => b.textContent = 'Copy', 1600)
+})
+</script>
 </body>
 </html>
