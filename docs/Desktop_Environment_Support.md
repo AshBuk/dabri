@@ -142,28 +142,35 @@ Restart Dabri after saving.
 bind = <mods>, <key>, global, <appid>:<shortcutid>
 ```
 
-#### Optional: evdev provider
+#### Input access for push-to-talk (evdev)
 
 The classic direct input access approach. Use if:
+- You want push-to-talk
 - Your WM/DE doesn't implement XDG GlobalShortcuts (i3, bspwm, openbox, etc.)
 - You want to rebind hotkeys from the **Dabri tray menu** directly
 - Portal behavior is inconsistent on your setup
 
-**Trade-off:** requires access to all input devices (`/dev/input/event*`), not just keyboard.
-
-**Option A — udev rule (scoped to session user, recommended):**
+**Recommended:** a udev rule. Opens only keyboards and works without logging out.
 ```bash
-echo 'KERNEL=="event*", SUBSYSTEM=="input", ATTRS{capabilities/key}!="0", TAG+="uaccess"' \
+echo 'KERNEL=="event*", SUBSYSTEM=="input", ENV{ID_INPUT_KEYBOARD}=="1", TAG+="uaccess"' \
   | sudo tee /etc/udev/rules.d/70-dabri-input.rules
 sudo udevadm control --reload && sudo udevadm trigger
 ```
+For one USB keyboard only, replace `ENV{ID_INPUT_KEYBOARD}=="1"` with its IDs from `lsusb`: `ATTRS{idVendor}=="342d", ATTRS{idProduct}=="e4c6"`.
 
-**Option B — input group (broader access):**
+**Alternative:** the `input` group. One command, but it opens all input devices and needs a new login.
 ```bash
-sudo usermod -a -G input $USER  # then logout/login
+sudo usermod -a -G input $USER
 ```
 
-Then enable in `~/.config/dabri/config.yaml`:
+**Flatpak:** also run this once, then quit Dabri from the tray and open it again:
+```bash
+flatpak override --user --device=all io.github.ashbuk.dabri
+```
+
+For push-to-talk, pick it in the tray under *Settings → Hotkeys*. It uses evdev on its own.
+
+To use evdev for the regular hotkey too, set it in `~/.config/dabri/config.yaml`:
 ```yaml
 hotkeys:
   provider: evdev
