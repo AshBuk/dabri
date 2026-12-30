@@ -4,7 +4,7 @@
 
 %global goipath         github.com/AshBuk/dabri/v2
 %global forgeurl        https://github.com/AshBuk/dabri
-Version:                2.7.0
+Version:                2.7.1
 %global go_version      1.26
 %global whisper_version 1.9.6
 
@@ -187,6 +187,9 @@ export LD_LIBRARY_PATH=%{buildroot}%{_libdir}/%{name}
 %{_datadir}/icons/hicolor/scalable/apps/io.github.ashbuk.dabri.svg
 
 %changelog
+* Thu Dec 31 2026 Asher Buk <AshBuk@users.noreply.github.com> - 2.7.1-1
+- New About page and a fix for the dictionary command in the AppImage
+
 * Sun Dec 20 2026 Asher Buk <AshBuk@users.noreply.github.com> - 2.7.0-1
 - Personal dictionary for words the model gets wrong
 
