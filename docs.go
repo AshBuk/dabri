@@ -14,7 +14,7 @@
 //   - Global hotkeys using DBus GlobalShortcuts portal (primary) or evdev (fallback)
 //   - Audio recording via arecord/ffmpeg backends
 //   - Local transcription using go-whisper (whisper.cpp)
-//   - Text output routing: clipboard, active window typing, or combined
+//   - Text output routing: clipboard or active window typing
 //   - X11 and Wayland support with smart tool selection (xdotool, wtype, ydotool)
 //   - IPC communication via Unix socket for low-latency CLI operations
 //

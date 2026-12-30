@@ -79,7 +79,7 @@ Features:
 - Flexible audio recording (ALSA or PulseAudio/PipeWire)
 - Multi-language support, custom hotkey binding
 
-The Whisper small-q5_1 model (~181 MB) is downloaded on first run.
+The Whisper small-q5_1 model (~190 MB) is downloaded on first run.
 
 %prep
 %goprep -p1

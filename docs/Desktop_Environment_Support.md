@@ -24,7 +24,7 @@ sudo pacman -S gnome-shell-extension-appindicator
 | Desktop Environment | Primary Tool | Fallback | Status |
 |---------------------|--------------|----------|--------|
 | **🟢 GNOME+Wayland** | RemoteDesktop portal → ydotool | clipboard | ✅ Auto-detected |
-| **🟢 KDE+Wayland** | RemoteDesktop portal → wtype | clipboard | ✅ Auto-detected |
+| **🟢 KDE+Wayland** | RemoteDesktop portal → ydotool | clipboard | ✅ Auto-detected |
 | **🟢 Sway/Other Wayland** | wtype → ydotool | clipboard | ✅ Auto-detected |
 | **🟢 X11 (all DEs)** | xdotool | clipboard | ✅ Works out-of-box |
 
@@ -73,8 +73,8 @@ which most desktops ship by default. If yours doesn't, install one (e.g.
 ## Direct typing on Wayland - Tool options (native)
 
 The application automatically selects the best available typing tool:
-- **wtype**: Works without setup on non-GNOME Wayland compositors (KDE, Sway, etc.). Automatically selected if available.
-- **ydotool**: Required for GNOME/Wayland, also works as fallback on other Wayland compositors. Requires setup (see below).
+- **wtype**: Works without setup on wlroots compositors and Hyprland. Automatically selected if available.
+- **ydotool**: Used on GNOME and KDE when the RemoteDesktop portal is unavailable, also works as fallback on other Wayland compositors. Requires setup (see below).
 
 ### ydotool setup (recommended user-unit)
 
@@ -112,7 +112,7 @@ systemctl --user enable --now ydotool
 ```
 *This setup uses user service: safer and no root privileges needed*
 
-*For non-GNOME Wayland compositors, wtype work without any setup - the app will automatically try it first*
+*On wlroots compositors and Hyprland, wtype works without any setup - the app will automatically try it first*
 
 *X11 works out-of-the-box without additional setups*
 

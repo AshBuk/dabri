@@ -30,7 +30,7 @@ var Models = []ModelDef{
 		Name:     "Base (Q5_1)",
 		FileName: "ggml-base-q5_1.bin",
 		URL:      "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-base-q5_1.bin",
-		MinSize:  50 * 1024 * 1024, // ~57 MB
+		MinSize:  50 * 1024 * 1024, // ~60 MB
 	},
 	{
 		ID:       "small-q5_1",
@@ -38,7 +38,7 @@ var Models = []ModelDef{
 		Name:     "Small (Q5_1)",
 		FileName: "small-q5_1.bin",
 		URL:      "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-small-q5_1.bin",
-		MinSize:  150 * 1024 * 1024, // ~181 MB
+		MinSize:  150 * 1024 * 1024, // ~190 MB
 	},
 	{
 		ID:       "medium-q5_0",
@@ -54,7 +54,7 @@ var Models = []ModelDef{
 		Name:     "Large v3 Turbo (Q5_0)",
 		FileName: "ggml-large-v3-turbo-q5_0.bin",
 		URL:      "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-large-v3-turbo-q5_0.bin",
-		MinSize:  500 * 1024 * 1024, // ~820 MB
+		MinSize:  500 * 1024 * 1024, // ~574 MB
 	},
 	{
 		ID:       "large-v3-q5_0",
