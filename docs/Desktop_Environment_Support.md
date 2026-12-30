@@ -13,7 +13,9 @@ sudo dnf install gnome-shell-extension-appindicator
 # Arch Linux:
 sudo pacman -S gnome-shell-extension-appindicator
 ```
-*KDE and other DEs have built-in system tray support, no need for appindicator*
+*KDE, COSMIC and other DEs have built-in system tray support, no need for appindicator*
+
+**COSMIC:** the *Notifications Tray* applet must be enabled in the panel.
 
 ### **Text output status (outputter, for automatic text insertion into active window)**
 
@@ -142,6 +144,8 @@ Restart Dabri after saving.
 bind = <mods>, <key>, global, <appid>:<shortcutid>
 ```
 
+**COSMIC:** The portal does not provide GlobalShortcuts. Use a [custom shortcut](#cli-command-delegated-to-dewm-custom-shortcut) or evdev.
+
 #### Input access for push-to-talk (evdev)
 
 The classic direct input access approach. Use if:
@@ -182,10 +186,13 @@ Let your DE or WM handle the key — no provider needed, Dabri just receives the
 
 - **GNOME:** *Settings → Keyboard → Keyboard Shortcuts → Custom Shortcuts → `+`* → command: `dabri toggle`
 - **KDE:** *System Settings → Shortcuts → Custom Shortcuts → `+`* → command: `dabri toggle`
+- **COSMIC:** *Settings → Input devices → Keyboard → Keyboard shortcuts → Custom shortcuts → Add shortcut* → command: `dabri toggle`
 - **Tiling WMs** (i3, sway, bspwm, etc.):
   ```
   bindsym $mod+r exec dabri toggle
   ```
+
+**Flatpak:** use `flatpak run io.github.ashbuk.dabri toggle` as the command.
 
 Separate start/stop commands are also available: `dabri start` / `dabri stop`. See [CLI Usage Guide](CLI_USAGE.md).
 
@@ -215,4 +222,4 @@ Add to `~/.config/hypr/hyprland.conf`:
 exec-once = dabri
 ```
 
-*Last updated: 2026-07-02*
+*Last updated: 2026-12-31*
