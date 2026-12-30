@@ -25,7 +25,7 @@ body:
     id: version
     attributes:
       label: Version & install method
-      placeholder: e.g., v2.0.0, AppImage / AUR / COPR / source
+      placeholder: e.g., v2.0.0, Flatpak / AppImage / AUR / COPR / source
     validations:
       required: true
 

@@ -2,7 +2,7 @@
 
 The application follows a **dual-mode daemon architecture** with clear separation of concerns:
 - **Daemon mode**: Background service with system tray and main window, hotkeys, IPC server
-- **CLI mode**: Control commands (start/stop/status/transcript) via Unix socket IPC
+- **CLI mode**: Control commands (start/stop/toggle/status/transcript/model/dictionary) via Unix socket IPC
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
@@ -142,7 +142,7 @@ Related constants:
 #### Provider Selection & Fallback
 - **Override** (config): `hotkeys.provider: auto | dbus | evdev` (default: `auto`)
 - **System and AppImage**: D-Bus primary → evdev fallback
-- **Flatpak**: D-Bus only, the sandbox has no `/dev/input` access
+- **Flatpak**: D-Bus primary, evdev only after `flatpak override --device=all` gives the sandbox `/dev/input` access
 - **Push-to-talk** (`hotkeys.mode: ptt`): evdev when accessible, since the portal does not report key release reliably
 - **Failover**: Seamless re-registration on provider switching
 
@@ -258,4 +258,4 @@ Distribution-specific packaging scripts and configurations:
 
 ---
 
-*This architecture documentation is maintained alongside the codebase. Last updated: 2026-11-16*
+*This architecture documentation is maintained alongside the codebase. Last updated: 2026-12-31*

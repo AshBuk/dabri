@@ -17,7 +17,6 @@
 - [Contributing](docs/CONTRIBUTING.md) — contribution guidelines
 - [Development](docs/DEVELOPMENT.md) — local dev setup, build, debug
 - [Desktop Environment Support](docs/Desktop_Environment_Support.md) — DE compatibility notes
-- [Stats](docs/STATS.md) — project metrics
 
 ## Command Reference
 
@@ -73,6 +72,9 @@ make appimage
 
 # Build AppImage locally on host
 make appimage-host
+
+# Build and install the Flatpak for the current user
+make flatpak
 ```
 
 ### Docker

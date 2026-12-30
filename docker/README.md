@@ -42,7 +42,7 @@ make docker-ps              # Show running containers status
 ```bash
 make docker-shell           # Open interactive bash shell in dev container
 make docker-logs            # Show and follow container logs (Ctrl+C to exit)
-make docker-stop            # Stop containers (without removing them)
+make docker-stop            # Stop and remove containers (keep volumes)
 make docker-down            # Stop and remove containers and volumes
 ```
 
@@ -64,7 +64,7 @@ make lint                   # Run golangci-lint with project configuration
 make build                  # Build Go binary without systray (CGO_ENABLED=1)
                            # Output: ./dabri
 make build-systray          # Build with system tray support (production build)
-                           # Output: ./dabri (with -tags systray)
+                           # Output: ./dabri (with -tags systray,gtk)
 make all                    # Full build: deps + whisper-libs + build-systray
 ```
 
@@ -72,6 +72,7 @@ make all                    # Full build: deps + whisper-libs + build-systray
 ```bash
 make test                   # Unit tests with coverage (CGO_ENABLED=1)
                            # Includes whisper.cpp integration
+make test-race              # Unit tests with the Go race detector
 make test-integration       # Integration tests (fast mode, CGO_ENABLED=0)
                            # Skips long-running tests (-short flag)
 make test-integration-full  # Full integration tests (CGO_ENABLED=1)
@@ -81,7 +82,7 @@ make test-integration-full  # Full integration tests (CGO_ENABLED=1)
 ### 7. Packaging
 ```bash
 make appimage              # Build AppImage using Docker (Ubuntu 22.04, recommended)
-                           # Output: dist/dabri-<version>.AppImage
+                           # Output: dist/dabri-<version>-<arch>.AppImage
                            # Includes: binary, libraries, models, dependencies
 
 make appimage-host        # Build AppImage locally without Docker
@@ -134,7 +135,7 @@ make test
 # Docker-based (recommended, Ubuntu 22.04)
 make appimage
 
-# Output: dist/dabri-<version>.AppImage
+# Output: dist/dabri-<version>-<arch>.AppImage
 
 # Or locally without Docker (requires tools installed)
 make appimage-host
@@ -192,7 +193,7 @@ make appimage VERSION=v1.2.3
   - Stage 1 (`builder`): Builds AppImage with all dependencies
   - Stage 2 (`artifacts`): Exports only the `.AppImage` file
 - **Usage**: `make appimage`
-- **Output**: `dist/dabri-<version>.AppImage`
+- **Output**: `dist/dabri-<version>-<arch>.AppImage`
 
 ## Benefits
 

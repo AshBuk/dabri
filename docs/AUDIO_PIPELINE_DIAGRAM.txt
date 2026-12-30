@@ -102,7 +102,7 @@ ____________________________________________________________________________
 CURRENT SETUP: Best of both worlds
 - Default: arecord (fast, simple, concurrent on modern systems)
 - Manual switch: via system tray menu or config
-- Auto-fallback: switches if method fails (device busy, permission denied, etc)
+- Auto-fallback: ffmpeg switches to arecord if capture fails
 
 ════════════════════════════════════════════════════════════════════════════
 

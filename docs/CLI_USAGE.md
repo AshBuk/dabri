@@ -21,10 +21,10 @@ dabri transcript               # Show last transcript
 # Model selection
 dabri model list               # List available models (works without daemon)
 dabri model set <model-id>     # Switch model (requires daemon)
-dabri model set base-q5_1      # ~57 MB, fast
-dabri model set small-q5_1     # ~181 MB, default
+dabri model set base-q5_1      # ~60 MB, fast
+dabri model set small-q5_1     # ~190 MB, default
 dabri model set medium-q5_0    # ~539 MB
-dabri model set large-v3-turbo-q5_0 # ~820 MB, faster large-v3 variant
+dabri model set large-v3-turbo-q5_0 # ~574 MB, faster large-v3 variant
 dabri model set large-v3-q5_0       # ~1.1 GB, best quality
 dabri model set parakeet-ultra-q4_k       # ~416 MB, Parakeet Ultra, 25 European languages, ignores the language setting
 dabri model set parakeet-tdt-0.6b-v3-q4_k # ~416 MB, NVIDIA Parakeet, 25 European languages, ignores the language setting
@@ -76,6 +76,7 @@ dabri --timeout 120 stop                  # 120 second timeout
 
 **Default timeouts:**
 - `stop`, `toggle`: 60 seconds (transcription can take time)
+- `model set`, `model delete`: 5 minutes (`set` may download the model)
 - Other commands: 5 seconds
 
 ---

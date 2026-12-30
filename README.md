@@ -116,9 +116,9 @@ See changes: [Releases](https://github.com/AshBuk/dabri/releases)
 | **OS** | Linux with glibc 2.35+ (2.39+ for the ARM64 AppImage) |
 | **Desktop** | X11 or Wayland |
 | **Audio** | Microphone capability |
-| **Storage** | ~54MB + model (57MB–1.1GB) |
+| **Storage** | ~54MB + model (60MB–1.1GB) |
 | **Memory** | ~300MB RAM |
-| **CPU** | x86_64 with AVX (Intel/AMD 2011+) or ARM64 |
+| **CPU** | x86_64 or ARM64 |
 
 <details>
 <summary><b>📋 Supported Distributions</b></summary>

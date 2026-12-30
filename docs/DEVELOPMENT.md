@@ -51,6 +51,7 @@ packaging/
 ├── fedora/
 │   ├── dabri.spec          # RPM spec for Fedora/RHEL
 │   ├── create-srpm.sh            # SRPM creation script
+│   ├── go-vendor-tools.toml      # License scan of the vendored Go modules
 │   └── .rpmlintrc                # rpmlint configuration
 └── flatpak/
     ├── go.mod.yml, modules.txt   # Vendored Go modules (flatpak-go-mod)
@@ -67,7 +68,7 @@ Reproducible builds across different environments (single dev service):
 ```bash
 make docker-build      # Build/rebuild Docker images
 make docker-up         # Start dev container in background
-make docker-stop       # Stop containers (preserve state)
+make docker-stop       # Stop and remove containers (keep volumes)
 make docker-down       # Stop and remove containers and volumes
 make docker-shell      # Open interactive shell in dev container
 make docker-ci         # Run full CI pipeline (lint + test + appimage)
@@ -117,7 +118,7 @@ System / AppImage:   DBus (primary) → Evdev (fallback)
                        ↑                 ↑
                     (portal)       (direct input)
 
-Flatpak:             DBus only (no /dev/input in the sandbox)
+Flatpak:             DBus (primary) → Evdev (only with --device=all)
 
 mode: ptt            Evdev when accessible (needs key release)
 ```
@@ -142,4 +143,4 @@ hotkeys/
 
 See [`config/loaders/default_config.yaml`](../config/loaders/default_config.yaml) for the complete configuration file with all available options and detailed comments. It is embedded in the binary and written to `~/.config/dabri/config.yaml` on first run.
 
-*Last updated: 2026-11-16*
+*Last updated: 2026-12-31*
