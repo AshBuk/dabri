@@ -373,8 +373,8 @@ func (m *gtkManager) applyTray() {
 		m.trayButton.SetLabel("Run in Tray")
 		m.trayButton.SetTooltipText("Minimizes to the tray icon; click the tray icon to reopen.")
 	} else {
-		m.trayButton.SetLabel("Need App Indicator")
-		m.trayButton.SetTooltipText("No tray icon backend detected. Install the \"AppIndicator and KStatusNotifierItem Support\" GNOME Shell extension (extensions.gnome.org/extension/615) to enable background mode.")
+		m.trayButton.SetLabel("No System Tray")
+		m.trayButton.SetTooltipText("No compatible system tray detected. Enable the tray in your desktop's panel settings. On GNOME, install the \"AppIndicator and KStatusNotifierItem Support\" extension (extensions.gnome.org/extension/615).")
 	}
 	m.trayButton.SetSensitive(m.opts.HasTray)
 }
