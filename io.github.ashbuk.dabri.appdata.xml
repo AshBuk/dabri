@@ -58,6 +58,9 @@
     <control>pointing</control>
   </recommends>
   <releases>
+    <release version="2.7.2" date="2027-01-01">
+      <description><p>Compatibility with FFmpeg 9.1, which stopped accepting -thread_queue_size</p></description>
+    </release>
     <release version="2.7.1" date="2026-12-31">
       <description><p>New About page and a fix for the dictionary command in the AppImage</p></description>
     </release>

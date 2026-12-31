@@ -4,7 +4,7 @@
 
 %global goipath         github.com/AshBuk/dabri/v2
 %global forgeurl        https://github.com/AshBuk/dabri
-Version:                2.7.1
+Version:                2.7.2
 %global go_version      1.26
 %global whisper_version 1.9.6
 
@@ -187,6 +187,9 @@ export LD_LIBRARY_PATH=%{buildroot}%{_libdir}/%{name}
 %{_datadir}/icons/hicolor/scalable/apps/io.github.ashbuk.dabri.svg
 
 %changelog
+* Fri Jan 01 2027 Asher Buk <AshBuk@users.noreply.github.com> - 2.7.2-1
+- Compatibility with FFmpeg 9.1, which stopped accepting -thread_queue_size
+
 * Thu Dec 31 2026 Asher Buk <AshBuk@users.noreply.github.com> - 2.7.1-1
 - New About page and a fix for the dictionary command in the AppImage
 
