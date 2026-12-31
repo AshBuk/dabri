@@ -21,7 +21,7 @@ jobs:
     runs-on: ubuntu-latest
     container:
       image: fedora:45
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       # git goes first: without it checkout downloads a tarball with no .git for git archive
       - name: Install dependencies
