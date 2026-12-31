@@ -10,6 +10,7 @@ import (
 	"io"
 	"os"
 	"os/exec"
+	"strings"
 	"sync"
 	"syscall"
 	"time"
@@ -122,11 +123,15 @@ func (b *BaseRecorder) waitForProcess() error {
 
 // Verify that recording process started successfully and is still running
 func (b *BaseRecorder) verifyProcessStarted(startTime time.Time) error {
-	// Check if process is still running after 100ms
-	time.Sleep(100 * time.Millisecond)
-	if b.cmd.ProcessState != nil && b.cmd.ProcessState.Exited() {
-		b.logger.Error("Process exited immediately after start! Exit code: %d", b.cmd.ProcessState.ExitCode())
-		return fmt.Errorf("process exited immediately with code %d", b.cmd.ProcessState.ExitCode())
+	// ProcessState is only set by Wait, so wait in the background for up to 100ms
+	done := make(chan error, 1)
+	go func() { done <- b.waitForProcess() }()
+	select {
+	case err := <-done:
+		stderr := strings.TrimSpace(b.stderrBuf.String())
+		b.cleanup()
+		return fmt.Errorf("process exited immediately (%v): %s", err, stderr)
+	case <-time.After(100 * time.Millisecond):
 	}
 	b.logger.Debug("Process is running (alive for %v)", time.Since(startTime))
 	return nil

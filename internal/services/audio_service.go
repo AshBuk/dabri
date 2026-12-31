@@ -363,6 +363,7 @@ func (as *AudioService) Shutdown() error {
 func (as *AudioService) startStandardRecording() error {
 	// Start recording
 	if err := as.recorder.StartRecording(); err != nil {
+		as.handleRecordingError(err)
 		return fmt.Errorf("failed to start recording: %w", err)
 	}
 	as.isRecording = true

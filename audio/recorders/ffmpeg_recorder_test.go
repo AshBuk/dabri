@@ -6,6 +6,7 @@ package recorders
 import (
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 	"time"
 
@@ -178,6 +179,23 @@ func TestFFmpegRecorder_InvalidConfiguration(t *testing.T) {
 				t.Error("Expected to detect invalid configuration in command args")
 			}
 		})
+	}
+}
+
+// TestExecuteRecordingCommand_EarlyExit tests that a recorder dying on start is reported
+func TestExecuteRecordingCommand_EarlyExit(t *testing.T) {
+	cfg := &config.Config{}
+	cfg.Security.AllowedCommands = []string{"false"}
+	tempMgr := processing.NewTempFileManager(30 * time.Minute)
+	recorder := NewFFmpegRecorder(cfg, testutils.NewMockLogger(), tempMgr)
+	defer func() { _ = recorder.CleanupFile() }()
+
+	// Twice: a failed start must not leave the recorder busy
+	for range 2 {
+		err := recorder.ExecuteRecordingCommand("false", nil)
+		if err == nil || !strings.Contains(err.Error(), "exited immediately") {
+			t.Fatalf("Expected early exit error, got %v", err)
+		}
 	}
 }
 
