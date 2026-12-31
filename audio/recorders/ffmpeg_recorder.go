@@ -155,7 +155,6 @@ func (f *FFmpegRecorder) buildBaseCommandArgs() []string {
 		"-wallclock", "1", // PulseAudio: set initial pts using current time
 		"-fragment_size", fmt.Sprintf("%d", fragmentBytes), // PulseAudio: smaller fragments for lower latency
 		"-rtbufsize", "32k", // Smaller realtime input buffer for low-latency capture
-		"-thread_queue_size", "256",
 		"-f", "pulse", // PulseAudio input
 		"-ac", "1",
 		"-ar", fmt.Sprintf("%d", f.config.Audio.SampleRate),
