@@ -74,4 +74,9 @@ jobs:
           
           # Submit build
           SRPM=$(ls ~/rpmbuild/SRPMS/dabri-${{ steps.version.outputs.VERSION }}-1.*.src.rpm)
-          copr-cli build dabri "$SRPM"
+          ID=$(copr-cli build --nowait dabri "$SRPM" | tee /dev/stderr | awk '/^Created builds:/ {print $3}')
+          # watch-build exits on a bad API response while the build keeps running
+          until copr-cli watch-build "$ID"; do
+            case $(copr-cli status "$ID") in failed|canceled) exit 1 ;; esac
+            sleep 60
+          done
